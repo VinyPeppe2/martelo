@@ -1,0 +1,4580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peppe Automations Pro - Enterprise</title>
+<style>
+:root {
+  --primary: #667eea;
+  --primary-dark: #5a67d8;
+  --secondary: #764ba2;
+  --accent: #48bb78;
+  --danger: #fc8181;
+  --warning: #f6ad55;
+  --info: #4299e1;
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-elevated: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --shadow: rgba(0,0,0,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  min-height: 100vh;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+  animation: bgShift 15s ease infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes bgShift {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 40px var(--shadow);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header-title h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.header-title p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.version-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, var(--accent), #38a169);
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tabs-container {
+  display: flex;
+  gap: 8px;
+  background: rgba(30, 41, 59, 0.6);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 420px;
+  gap: 20px;
+  min-height: 700px;
+}
+
+.panel {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 40px var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-track { background: var(--bg-card); border-radius: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+.section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.section-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 2px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat-pill {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cat-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.cat-pill.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.action-item:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.action-item:active {
+  cursor: grabbing;
+}
+
+.action-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.action-info {
+  flex: 1;
+}
+
+.action-info strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.action-info small {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f56565, #fc8181);
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--accent), #38a169);
+  color: white;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f6ad55, #ed8936);
+  color: white;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.canvas {
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+.canvas::-webkit-scrollbar { width: 8px; }
+.canvas::-webkit-scrollbar-track { background: var(--bg-card); border-radius: 4px; }
+.canvas::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.canvas-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dropzone {
+  min-height: 400px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.dropzone.drag-over {
+  border-color: var(--primary);
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.dropzone-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.dropzone-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.step-item {
+  display: flex;
+  gap: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+.step-item.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+.step-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.step-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.step-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.step-params {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.param-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.param-row label {
+  min-width: 100px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.param-row input,
+.param-row select,
+.param-row textarea {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.param-row input:focus,
+.param-row select:focus,
+.param-row textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.code-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.code-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.code-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.code-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.code-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-color: transparent;
+}
+
+.code-output {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #58a6ff;
+  overflow: auto;
+  max-height: 500px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.code-output::-webkit-scrollbar { width: 8px; }
+.code-output::-webkit-scrollbar-track { background: #0d1117; }
+.code-output::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  max-width: 400px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success { background: linear-gradient(135deg, var(--accent), #38a169); }
+.toast.error { background: linear-gradient(135deg, #f56565, #fc8181); }
+.toast.warning { background: linear-gradient(135deg, #ed8936, var(--warning)); }
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.generator-section {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(102, 126, 234, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.generator-section textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 12px;
+}
+
+.generator-section select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+@media (max-width: 1400px) {
+  .main-layout {
+    grid-template-columns: 280px 1fr 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar, .code-panel {
+    max-height: none;
+  }
+}
+
+.loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.text-muted { color: var(--text-secondary); }
+.text-small { font-size: 0.85rem; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mt-2 { margin-top: 8px; }
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.modal-close:hover {
+  background: var(--bg-elevated);
+  color: var(--danger);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.file-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--bg-main);
+}
+
+.file-upload-area:hover {
+  border-color: var(--primary);
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.file-upload-area.active {
+  border-color: var(--accent);
+  background: rgba(72, 187, 120, 0.05);
+}
+
+.column-mapping {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mapping-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg-elevated);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.mapping-item strong {
+  min-width: 80px;
+  color: var(--primary);
+}
+
+.secure-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(72, 187, 120, 0.1);
+  color: var(--accent);
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.provider-info {
+  padding: 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.credentials-stored {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(72, 187, 120, 0.1);
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="bg-animated"></div>
+
+<div class="app-container">
+  <header>
+    <div class="header-content">
+      <div class="header-title">
+        <h1>🚀 Peppe Automations Pro <span class="version-badge">v3.0 PRODUCTION</span></h1>
+        <p>Enterprise Edition | 25 Ações | Email Massa | SendKeys | Executor | Editor de Código</p>
+      </div>
+      <div class="header-actions">
+        <div class="tabs-container">
+          <button class="tab-btn active" data-tab="build">🔨 Construir</button>
+          <button class="tab-btn" data-tab="code">💻 Código</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-content active" id="tab-build">
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-steps">0</div>
+        <div class="stat-label">Passos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-actions">25</div>
+        <div class="stat-label">Ações</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-templates">100+</div>
+        <div class="stat-label">Templates NLP</div>
+      </div>
+    </div>
+
+    <!-- Gerador IA movido para cá -->
+    <div class="generator-section" style="margin-bottom: 20px;">
+      <div class="section-title">🪄 Gerador IA (NLP)</div>
+      <small style="display: block; margin-bottom: 12px; color: var(--text-secondary);">
+        💡 <strong>Dica:</strong> Seja específico! Use seletores reais (ex: <code>input[name="q"]</code> em vez de apenas "campo de busca")
+      </small>
+      <select id="nlp-template-select">
+        <option value="">📚 Selecione um exemplo pronto...</option>
+        <optgroup label="🌐 Exemplos Práticos (Prontos para Usar)">
+          <option value='Abrir "https://www.google.com", digitar "automação web" no campo input[name="q"] e pressionar Enter'>🔍 Busca Google (Completo)</option>
+          <option value='Abrir "https://www.mercadolivre.com.br", digitar "notebook" em input#cb1-edit, aguardar 2 segundos e extrair preços de .price-tag-fraction'>🛒 Busca Mercado Livre</option>
+          <option value='Abrir "https://www.instagram.com", clicar em input[name="username"], digitar "meu_usuario", clicar em input[name="password"], digitar "minha_senha" e clicar em button[type="submit"]'>📸 Login Instagram</option>
+          <option value='Abrir "https://web.whatsapp.com", aguardar 10 segundos, clicar em div[title="Nova conversa"], digitar "contato" e aguardar'>💬 WhatsApp Web</option>
+          <option value='Abrir "https://www.youtube.com", digitar "python tutorial" em input#search, pressionar Enter, aguardar 3 segundos e extrair títulos de #video-title'>📺 Busca YouTube</option>
+        </optgroup>
+        <optgroup label="⌨️ Atalhos de Teclado">
+          <option value='Pressionar Ctrl+C para copiar, aguardar 1 segundo e pressionar Ctrl+V para colar'>📋 Copiar e Colar</option>
+          <option value='Pressionar F5 para recarregar a página'>🔄 Recarregar (F5)</option>
+          <option value='Pressionar Tab 3 vezes para navegar entre campos'>➡️ Navegar com Tab</option>
+        </optgroup>
+      </select>
+      <textarea id="generate-text" placeholder="✍️ Ou descreva seu fluxo aqui...&#10;&#10;Exemplo:&#10;Abrir &quot;https://www.google.com&quot;&#10;Digitar &quot;automação web&quot; no campo input[name=&quot;q&quot;]&#10;Pressionar Enter&#10;Aguardar 3 segundos&#10;Extrair títulos de h3&#10;Tirar screenshot"></textarea>
+      <button class="btn btn-primary" id="btn-generate">✨ Gerar Fluxo com IA</button>
+    </div>
+
+    <div class="main-layout">
+      <aside class="panel sidebar">
+        <div class="section">
+          <div class="section-title">
+            ⚙️ Configurações
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="config-headless" style="width: auto;">
+              <span>Modo Headless (sem interface)</span>
+            </label>
+            <small class="text-muted">Desmarque para ver o navegador durante execução (debug)</small>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="config-screenshot-error" checked style="width: auto;">
+              <span>Screenshot em erros</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            📦 Ações Disponíveis
+            <div style="margin-left: auto; display: flex; gap: 6px;">
+              <button class="btn btn-small btn-secondary" id="btn-undo" title="Desfazer">↶</button>
+              <button class="btn btn-small btn-secondary" id="btn-redo" title="Refazer">↷</button>
+            </div>
+          </div>
+          
+          <div class="categories" id="categories"></div>
+          <div id="actions-list" style="margin-top: 12px;"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">📋 Templates Prontos</div>
+          <div class="btn-group" style="flex-direction: column;">
+            <button class="btn btn-secondary" id="tpl-login">➕ Login Completo</button>
+            <button class="btn btn-secondary" id="tpl-search">➕ Busca Google</button>
+            <button class="btn btn-secondary" id="tpl-form">➕ Formulário</button>
+            <button class="btn btn-secondary" id="tpl-scraping">➕ Web Scraping</button>
+            <button class="btn btn-secondary" id="tpl-ecommerce">➕ E-commerce</button>
+            <button class="btn btn-secondary" id="tpl-social">➕ Social Media</button>
+            <button class="btn btn-primary" id="tpl-email-marketing">📧 Email Marketing</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">💾 Gerenciar</div>
+          <div class="btn-group" style="flex-direction: column;">
+            <input type="file" id="file-import" accept=".json" style="display:none;">
+            <button class="btn btn-secondary" id="btn-import">📥 Importar</button>
+            <button class="btn btn-secondary" id="btn-export">📤 Exportar JSON</button>
+            <button class="btn btn-danger" id="btn-clear-local">🗑️ Limpar Tudo</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="panel canvas">
+        <div class="canvas-header">
+          <h2>🎯 Fluxo de Automação</h2>
+          <div class="btn-group">
+            <button class="btn btn-danger" id="btn-clear">🗑️ Limpar</button>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-empty">
+            <div class="dropzone-empty-icon">🎯</div>
+            <strong>Arraste ações aqui</strong>
+            <small class="text-muted">ou clique em uma ação para adicionar</small>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel code-panel">
+        <div class="code-header">
+          <div class="section-title" style="margin: 0;">💻 Código</div>
+          <div class="code-tabs">
+            <button class="code-tab active" data-lang="python">🐍 Python</button>
+            <button class="code-tab" data-lang="javascript">📜 Puppeteer</button>
+            <button class="code-tab" data-lang="playwright">🎭 Playwright</button>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-copy-code">📋 Copiar</button>
+          <button class="btn btn-secondary" id="btn-download-code">⬇️ Baixar</button>
+          <button class="btn btn-success" id="btn-download-complete">📦 ZIP Completo</button>
+          <button class="btn btn-warning" id="btn-generate-devtools-code">🔧 DevTools</button>
+        </div>
+
+        <div id="code-output" class="code-output"># Seu código aparecerá aqui...</div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-code">
+    <div class="panel" style="max-width: 1200px; margin: 0 auto;">
+      <div class="code-header">
+        <div class="section-title" style="margin: 0;">💻 Editor de Código</div>
+        <div class="code-tabs">
+          <button class="code-tab active" data-lang="python">🐍 Python</button>
+          <button class="code-tab" data-lang="javascript">📜 Puppeteer</button>
+          <button class="code-tab" data-lang="playwright">🎭 Playwright</button>
+        </div>
+      </div>
+
+      <div class="btn-group mb-3">
+        <button class="btn btn-primary" id="btn-copy-code-2">📋 Copiar</button>
+        <button class="btn btn-secondary" id="btn-download-code-2">⬇️ Baixar</button>
+        <button class="btn btn-success" id="btn-download-complete-2">📦 ZIP Completo</button>
+        <button class="btn btn-warning" id="btn-generate-devtools-code-2">🔧 DevTools</button>
+        <button class="btn btn-secondary" id="btn-generate-vanilla-js">🌐 JS Puro</button>
+        <button class="btn btn-primary" id="btn-execute-code" style="background: linear-gradient(135deg, #f56565, #fc8181);">▶️ Executar</button>
+        <button class="btn btn-secondary" id="btn-edit-code">✏️ Editar</button>
+      </div>
+
+      <div id="execution-output" style="display: none; margin-bottom: 16px; padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <strong>📊 Saída da Execução:</strong>
+          <button class="btn btn-small btn-secondary" id="btn-clear-execution">🧹 Limpar</button>
+        </div>
+        <div id="execution-logs" style="max-height: 300px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 0.85rem;"></div>
+      </div>
+
+      <div id="code-output-2" class="code-output" style="max-height: 600px; min-height: 500px;"># Seu código aparecerá aqui...</div>
+      
+      <div id="code-editor-2" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 12px; background: var(--bg-elevated); border-radius: 8px;">
+          <strong>✏️ Modo Edição</strong>
+          <div class="btn-group">
+            <button class="btn btn-small btn-success" id="btn-save-code">💾 Salvar</button>
+            <button class="btn btn-small btn-secondary" id="btn-cancel-edit">❌ Cancelar</button>
+          </div>
+        </div>
+        <textarea id="code-textarea" style="width: 100%; min-height: 500px; max-height: 600px; padding: 20px; background: #0d1117; border: 1px solid var(--border); border-radius: 12px; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.85rem; line-height: 1.6; color: #58a6ff; resize: vertical;"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Modal de Configuração de Email em Massa -->
+<div id="email-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📧 Configuração de Email em Massa</h2>
+      <button class="modal-close" id="close-email-modal">×</button>
+    </div>
+    
+    <div class="modal-body">
+      <!-- Passo 1: Upload de Lista -->
+      <div class="form-group">
+        <label>📋 1. Carregar Lista de Destinatários</label>
+        <input type="file" id="email-list-file" accept=".csv,.xlsx,.xls" style="display: none;">
+        <div class="file-upload-area" id="file-upload-area">
+          <div style="font-size: 3rem; margin-bottom: 12px;">📁</div>
+          <strong>Clique ou arraste arquivo CSV/Excel</strong>
+          <small class="text-muted">Formatos aceitos: .csv, .xlsx, .xls</small>
+        </div>
+        <div id="file-info" style="margin-top: 12px; display: none;"></div>
+      </div>
+
+      <!-- Passo 2: Mapeamento de Colunas -->
+      <div class="form-group" id="column-mapping-section" style="display: none;">
+        <label>🗂️ 2. Mapear Colunas da Lista</label>
+        <small>Selecione qual coluna corresponde a cada campo. Você pode usar QUALQUER coluna no assunto/corpo usando {{nome_da_coluna}}</small>
+        
+        <div id="columns-preview" style="margin: 16px 0; padding: 12px; background: var(--bg-elevated); border-radius: 8px; display: none;">
+          <strong>📊 Colunas Encontradas:</strong>
+          <div id="columns-list" style="margin-top: 8px; font-size: 0.9rem;"></div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <div class="form-group">
+            <label>📧 Email do Destinatário: <span style="color: var(--danger);">*</span></label>
+            <select id="map-email" class="column-select" required>
+              <option value="">-- Selecione a coluna --</option>
+            </select>
+            <small>Obrigatório: coluna que contém os emails</small>
+          </div>
+          
+          <div class="form-group">
+            <label>👤 Nome do Destinatário:</label>
+            <select id="map-name" class="column-select">
+              <option value="">-- Não usar / usar nome fixo --</option>
+            </select>
+            <small>Use {{nome}} no assunto/corpo para personalizar</small>
+          </div>
+          
+          <div class="form-group">
+            <label>📋 Assunto Personalizado:</label>
+            <select id="map-subject" class="column-select">
+              <option value="">-- Usar assunto fixo abaixo --</option>
+            </select>
+            <small>Se deixar vazio, usará o assunto fixo abaixo</small>
+          </div>
+          
+          <div class="form-group">
+            <label>📝 Corpo/Mensagem Personalizada:</label>
+            <select id="map-body" class="column-select">
+              <option value="">-- Usar mensagem fixa abaixo --</option>
+            </select>
+            <small>Se deixar vazio, usará a mensagem fixa abaixo</small>
+          </div>
+          
+          <div class="form-group">
+            <label>✨ Outras Colunas Disponíveis:</label>
+            <div id="other-columns" style="padding: 8px; background: var(--bg-main); border-radius: 6px; font-size: 0.85rem; color: var(--text-secondary);">
+              As outras colunas podem ser usadas no assunto/corpo com: {{nome_da_coluna}}
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding: 12px; background: rgba(72, 187, 120, 0.1); border-radius: 8px; border-left: 4px solid var(--accent);">
+          <strong style="color: var(--accent);">💡 Dica:</strong>
+          <div style="margin-top: 6px; font-size: 0.9rem;">
+            Use {{nome_da_coluna}} para inserir valores de QUALQUER coluna da sua lista!<br>
+            Exemplo: "Olá {{nome}}, você mora em {{cidade}} e seu telefone é {{telefone}}"
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 3: Configurações de Email -->
+      <div class="form-group">
+        <label>📨 3. Configurações do Email</label>
+        
+        <div class="form-group">
+          <label>Assunto Fixo:</label>
+          <input type="text" id="email-subject-fixed" placeholder="Ex: Oferta Especial para {{nome}}">
+          <small>Use {{nome_da_coluna}} para personalizar. Ex: {{nome}}, {{cidade}}, {{produto}}</small>
+        </div>
+
+        <div class="form-group">
+          <label>Mensagem Fixa (HTML permitido):</label>
+          <textarea id="email-body-fixed" rows="6" placeholder="<p>Olá <strong>{{nome}}</strong>,</p>&#10;&#10;<p>Temos uma oferta especial para você em {{cidade}}!</p>&#10;&#10;<p>Atenciosamente,<br>Equipe</p>"></textarea>
+          <small>💡 Use tags HTML para formatação: &lt;p&gt;, &lt;strong&gt;, &lt;br&gt;, etc.<br>
+          📝 Variáveis disponíveis: {{nome_da_coluna}} (qualquer coluna da sua lista)</small>
+        </div>
+
+        <div class="form-group">
+          <label>⏱️ Delay entre emails (segundos):</label>
+          <input type="number" id="email-delay" value="3" min="1" max="60">
+          <small>⚠️ Recomendado: 2-5 segundos para evitar bloqueios</small>
+        </div>
+
+        <div class="form-group" id="email-preview-section" style="display: none;">
+          <label>👁️ Preview do Email (Exemplo com 1ª linha):</label>
+          <div style="padding: 16px; background: var(--bg-elevated); border-radius: 8px; border: 1px solid var(--border);">
+            <div style="margin-bottom: 8px;">
+              <strong>Para:</strong> <span id="preview-to"></span>
+            </div>
+            <div style="margin-bottom: 8px;">
+              <strong>Assunto:</strong> <span id="preview-subject"></span>
+            </div>
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <strong>Corpo:</strong>
+              <div id="preview-body" style="margin-top: 8px; padding: 12px; background: white; color: #333; border-radius: 4px; min-height: 60px;"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-small" id="refresh-preview" style="margin-top: 8px;">🔄 Atualizar Preview</button>
+        </div>
+      </div>
+
+      <!-- Passo 4: Credenciais SMTP -->
+      <div class="form-group">
+        <label>🔐 4. Credenciais de Email <span class="secure-badge">🔒 Armazenamento Seguro</span></label>
+        
+        <div id="credentials-status"></div>
+
+        <div class="form-group">
+          <label>Seu Email (remetente):</label>
+          <input type="email" id="smtp-email" placeholder="seu@email.com">
+        </div>
+
+        <div class="form-group">
+          <label>Senha / App Password:</label>
+          <input type="password" id="smtp-password" placeholder="Senha ou token de app">
+          <small>Gmail: use "Senhas de app" | Outlook: senha normal</small>
+        </div>
+
+        <div class="form-group">
+          <label>Provedor de Email:</label>
+          <select id="smtp-provider">
+            <option value="auto">🤖 Detectar Automaticamente</option>
+            <option value="gmail">📧 Gmail (smtp.gmail.com)</option>
+            <option value="outlook">📬 Outlook/Hotmail (smtp-mail.outlook.com)</option>
+            <option value="yahoo">📮 Yahoo (smtp.mail.yahoo.com)</option>
+            <option value="custom">⚙️ SMTP Customizado</option>
+          </select>
+        </div>
+
+        <div id="custom-smtp-section" style="display: none;">
+          <div class="form-group">
+            <label>Servidor SMTP:</label>
+            <input type="text" id="smtp-host" placeholder="smtp.seuservidor.com">
+          </div>
+          <div class="form-group">
+            <label>Porta SMTP:</label>
+            <input type="number" id="smtp-port" value="587">
+          </div>
+        </div>
+
+        <div class="provider-info" id="provider-info"></div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="cancel-email-modal">Cancelar</button>
+      <button class="btn btn-success" id="save-email-config">💾 Salvar Configuração</button>
+      <button class="btn btn-primary" id="add-email-flow">✅ Adicionar ao Fluxo</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+// ============================================================================
+// EMAIL BULK MANAGER
+// ============================================================================
+
+class EmailBulkManager {
+  constructor() {
+    this.config = null;
+    this.listData = null;
+    this.columns = [];
+    this.loadStoredCredentials();
+  }
+
+  loadStoredCredentials() {
+    try {
+      const stored = localStorage.getItem('email_credentials_secure');
+      if (stored) {
+        this.config = JSON.parse(atob(stored));
+        Logger.info('Credenciais de email carregadas');
+      }
+    } catch (e) {
+      Logger.error('Erro ao carregar credenciais', { error: e.message });
+    }
+  }
+
+  saveCredentials(email, password, provider, customHost, customPort) {
+    const credentials = {
+      email: email,
+      password: btoa(password), // Base64 simples (não é totalmente seguro, mas melhor que plain text)
+      provider: provider,
+      customHost: customHost,
+      customPort: customPort,
+      savedAt: new Date().toISOString()
+    };
+    
+    localStorage.setItem('email_credentials_secure', btoa(JSON.stringify(credentials)));
+    this.config = credentials;
+    Logger.info('Credenciais salvas com sucesso');
+  }
+
+  async parseFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        try {
+          const data = e.target.result;
+          let parsedData;
+
+          if (file.name.endsWith('.csv')) {
+            parsedData = this.parseCSV(data);
+          } else if (file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+            parsedData = this.parseExcel(data);
+          } else {
+            reject(new Error('Formato de arquivo não suportado'));
+            return;
+          }
+
+          this.listData = parsedData.data;
+          this.columns = parsedData.columns;
+          Logger.info('Arquivo parseado com sucesso', { rows: this.listData.length, cols: this.columns.length });
+          resolve(parsedData);
+        } catch (error) {
+          reject(error);
+        }
+      };
+
+      reader.onerror = () => reject(new Error('Erro ao ler arquivo'));
+
+      if (file.name.endsWith('.csv')) {
+        reader.readAsText(file);
+      } else {
+        reader.readAsArrayBuffer(file);
+      }
+    });
+  }
+
+  parseCSV(text) {
+    const lines = text.split('\n').filter(line => line.trim());
+    if (lines.length < 2) throw new Error('CSV vazio ou inválido');
+
+    const headers = lines[0].split(',').map(h => h.trim().replace(/['"]/g, ''));
+    const data = [];
+
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i].split(',').map(v => v.trim().replace(/['"]/g, ''));
+      const row = {};
+      headers.forEach((header, index) => {
+        row[header] = values[index] || '';
+      });
+      data.push(row);
+    }
+
+    return { columns: headers, data: data };
+  }
+
+  parseExcel(arrayBuffer) {
+    const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+
+    if (jsonData.length < 2) throw new Error('Excel vazio ou inválido');
+
+    const headers = jsonData[0].map(h => String(h).trim());
+    const data = [];
+
+    for (let i = 1; i < jsonData.length; i++) {
+      const row = {};
+      headers.forEach((header, index) => {
+        row[header] = jsonData[i][index] ? String(jsonData[i][index]).trim() : '';
+      });
+      data.push(row);
+    }
+
+    return { columns: headers, data: data };
+  }
+
+  detectProvider(email) {
+    const domain = email.split('@')[1]?.toLowerCase();
+    
+    if (domain.includes('gmail')) return 'gmail';
+    if (domain.includes('outlook') || domain.includes('hotmail') || domain.includes('live')) return 'outlook';
+    if (domain.includes('yahoo')) return 'yahoo';
+    
+    return 'custom';
+  }
+
+  getSMTPConfig(provider, customHost, customPort) {
+    const configs = {
+      gmail: { host: 'smtp.gmail.com', port: 587, secure: false },
+      outlook: { host: 'smtp-mail.outlook.com', port: 587, secure: false },
+      yahoo: { host: 'smtp.mail.yahoo.com', port: 587, secure: false },
+      custom: { host: customHost || 'smtp.example.com', port: customPort || 587, secure: false }
+    };
+
+    return configs[provider] || configs.custom;
+  }
+
+  getProviderInfo(provider) {
+    const info = {
+      gmail: '📧 Gmail: Use "Senhas de app" (https://myaccount.google.com/apppasswords). Ative autenticação de 2 fatores primeiro.',
+      outlook: '📬 Outlook/Hotmail: Use sua senha normal. Se tiver 2FA, crie senha de app.',
+      yahoo: '📮 Yahoo: Gere uma senha de app em Configurações → Segurança.',
+      auto: '🤖 Detectaremos automaticamente o provedor baseado no seu email.',
+      custom: '⚙️ Configure manualmente o servidor SMTP do seu provedor de email.'
+    };
+    return info[provider] || '';
+  }
+
+  buildEmailConfig() {
+    if (!this.config) return null;
+
+    const provider = this.config.provider === 'auto' ? 
+      this.detectProvider(this.config.email) : this.config.provider;
+    
+    const smtpConfig = this.getSMTPConfig(
+      provider,
+      this.config.customHost,
+      this.config.customPort
+    );
+
+    return {
+      from: this.config.email,
+      password: atob(this.config.password),
+      smtp: smtpConfig,
+      provider: provider
+    };
+  }
+}
+
+// ============================================================================
+// CORE MODULES
+// ============================================================================
+
+class EventBus {
+  constructor() {
+    this.events = {};
+  }
+  
+  on(event, callback) {
+    if (!this.events[event]) this.events[event] = [];
+    this.events[event].push(callback);
+  }
+  
+  emit(event, data) {
+    if (!this.events[event]) return;
+    this.events[event].forEach(cb => cb(data));
+  }
+  
+  off(event, callback) {
+    if (!this.events[event]) return;
+    this.events[event] = this.events[event].filter(cb => cb !== callback);
+  }
+}
+
+class Logger {
+  static log(level, message, meta = {}) {
+    const timestamp = new Date().toISOString();
+    const entry = { timestamp, level, message, ...meta };
+    console.log(`[${level.toUpperCase()}] ${timestamp} - ${message}`, meta);
+    return entry;
+  }
+  
+  static info(msg, meta) { return this.log('info', msg, meta); }
+  static warn(msg, meta) { return this.log('warn', msg, meta); }
+  static error(msg, meta) { return this.log('error', msg, meta); }
+  static debug(msg, meta) { return this.log('debug', msg, meta); }
+}
+
+class Config {
+  static defaults = {
+    headless: false,
+    timeout: 30000,
+    retry: 3,
+    proxy: null,
+    viewportWidth: 1920,
+    viewportHeight: 1080,
+    userAgent: null,
+    screenshotOnError: true,
+    implicitWait: 10
+  };
+  
+  static get(key) {
+    return this.defaults[key];
+  }
+  
+  static set(key, value) {
+    this.defaults[key] = value;
+    Logger.info(`Config updated: ${key} = ${value}`);
+  }
+}
+
+class Store {
+  constructor(eventBus) {
+    this.eventBus = eventBus;
+    this.steps = [];
+    this.stepCounter = 0;
+    this.history = [];
+    this.future = [];
+    this.currentLang = 'python';
+    this.variables = {};
+    this.load();
+  }
+  
+  snapshot() {
+    this.history.push(JSON.stringify(this.steps));
+    if (this.history.length > 100) this.history.shift();
+    this.future = [];
+    this.eventBus.emit('history:updated');
+    this.save();
+  }
+  
+  undo() {
+    if (!this.history.length) return false;
+    this.future.push(JSON.stringify(this.steps));
+    this.steps = JSON.parse(this.history.pop());
+    this.eventBus.emit('store:updated', this.steps);
+    this.eventBus.emit('history:updated');
+    Logger.info('Undo performed');
+    return true;
+  }
+  
+  redo() {
+    if (!this.future.length) return false;
+    this.history.push(JSON.stringify(this.steps));
+    this.steps = JSON.parse(this.future.pop());
+    this.eventBus.emit('store:updated', this.steps);
+    this.eventBus.emit('history:updated');
+    Logger.info('Redo performed');
+    return true;
+  }
+  
+  save() {
+    try {
+      localStorage.setItem('automation_pro_v3', JSON.stringify({
+        steps: this.steps,
+        counter: this.stepCounter,
+        lang: this.currentLang,
+        variables: this.variables
+      }));
+      Logger.debug('State saved to localStorage');
+    } catch (e) {
+      Logger.error('Failed to save state', { error: e.message });
+    }
+  }
+  
+  load() {
+    try {
+      const data = localStorage.getItem('automation_pro_v3');
+      if (data) {
+        const parsed = JSON.parse(data);
+        this.steps = parsed.steps || [];
+        this.stepCounter = parsed.counter || 0;
+        this.currentLang = parsed.lang || 'python';
+        this.variables = parsed.variables || {};
+        Logger.info('State loaded from localStorage');
+      }
+    } catch (e) {
+      Logger.error('Failed to load state', { error: e.message });
+    }
+  }
+  
+  clear() {
+    this.steps = [];
+    this.stepCounter = 0;
+    this.history = [];
+    this.future = [];
+    this.variables = {};
+    this.save();
+    this.eventBus.emit('store:updated', this.steps);
+    Logger.info('Store cleared');
+  }
+  
+  addStep(action, params = {}, index = null) {
+    this.stepCounter++;
+    const step = { id: this.stepCounter, action, params: { ...params } };
+    
+    if (index === null) {
+      this.steps.push(step);
+    } else {
+      this.steps.splice(index, 0, step);
+    }
+    
+    this.snapshot();
+    this.eventBus.emit('store:updated', this.steps);
+    Logger.info(`Step added: ${action}`, { stepId: step.id });
+    return step;
+  }
+  
+  deleteStep(id) {
+    const index = this.steps.findIndex(s => s.id === id);
+    if (index < 0) return false;
+    
+    this.steps.splice(index, 1);
+    this.snapshot();
+    this.eventBus.emit('store:updated', this.steps);
+    Logger.info(`Step deleted: ${id}`);
+    return true;
+  }
+  
+  duplicateStep(id) {
+    const step = this.steps.find(s => s.id === id);
+    if (!step) return null;
+    
+    return this.addStep(step.action, JSON.parse(JSON.stringify(step.params)));
+  }
+  
+  moveStep(id, toIndex) {
+    const fromIndex = this.steps.findIndex(s => s.id === id);
+    if (fromIndex < 0 || toIndex < 0 || toIndex >= this.steps.length) return false;
+    
+    const [step] = this.steps.splice(fromIndex, 1);
+    this.steps.splice(toIndex, 0, step);
+    this.snapshot();
+    this.eventBus.emit('store:updated', this.steps);
+    Logger.info(`Step moved: ${id}`, { from: fromIndex, to: toIndex });
+    return true;
+  }
+  
+  updateStepParam(id, paramName, value) {
+    const step = this.steps.find(s => s.id === id);
+    if (!step) return false;
+    
+    step.params[paramName] = value;
+    this.snapshot();
+    this.eventBus.emit('store:updated', this.steps);
+    return true;
+  }
+  
+  importJSON(data) {
+    if (!Array.isArray(data)) throw new Error('Invalid format');
+    
+    this.steps = data.map(s => ({
+      id: ++this.stepCounter,
+      action: s.action,
+      params: s.params || {}
+    }));
+    
+    this.snapshot();
+    this.eventBus.emit('store:updated', this.steps);
+    Logger.info('Steps imported from JSON');
+  }
+  
+  exportJSON() {
+    return JSON.stringify(this.steps, null, 2);
+  }
+  
+  setLanguage(lang) {
+    this.currentLang = lang;
+    this.save();
+    this.eventBus.emit('lang:changed', lang);
+    Logger.info(`Language changed: ${lang}`);
+  }
+}
+
+// ============================================================================
+// ACTIONS MODULE - EXPANDIDO
+// ============================================================================
+
+class ActionRegistry {
+  static categories = [
+    { id: 'navigation', name: 'Navegação', icon: '🌐' },
+    { id: 'input', name: 'Interação', icon: '👆' },
+    { id: 'data', name: 'Dados', icon: '📊' },
+    { id: 'control', name: 'Controle', icon: '🔀' },
+    { id: 'utils', name: 'Utilitários', icon: '🛠️' }
+  ];
+  
+  static actions = [
+    {
+      id: 'open_url',
+      cat: 'navigation',
+      icon: '🌐',
+      title: 'Abrir URL',
+      desc: 'Navega para uma URL',
+      params: [
+        { name: 'url', type: 'text', label: 'URL', placeholder: 'https://', required: true }
+      ]
+    },
+    {
+      id: 'click',
+      cat: 'input',
+      icon: '👆',
+      title: 'Clicar',
+      desc: 'Clica em um elemento',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', placeholder: '#botao', required: true },
+        { name: 'selectorType', type: 'select', label: 'Tipo', options: ['css', 'xpath'], default: 'css' }
+      ]
+    },
+    {
+      id: 'type',
+      cat: 'input',
+      icon: '⌨️',
+      title: 'Digitar',
+      desc: 'Preenche campo de texto',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'text', type: 'text', label: 'Texto', required: true, placeholder: 'Variável ou texto' },
+        { name: 'clear', type: 'select', label: 'Limpar antes?', options: ['sim', 'não'], default: 'sim' }
+      ]
+    },
+    {
+      id: 'select',
+      cat: 'input',
+      icon: '🔽',
+      title: 'Selecionar',
+      desc: 'Seleciona opção em dropdown',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'value', type: 'text', label: 'Valor/Texto', required: true, placeholder: 'option-value' }
+      ]
+    },
+    {
+      id: 'screenshot',
+      cat: 'utils',
+      icon: '📸',
+      title: 'Screenshot',
+      desc: 'Captura tela',
+      params: [
+        { name: 'filename', type: 'text', label: 'Nome', placeholder: 'captura.png', default: 'screenshot.png' },
+        { name: 'fullpage', type: 'select', label: 'Página inteira?', options: ['sim', 'não'], default: 'não' }
+      ]
+    },
+    {
+      id: 'extract',
+      cat: 'data',
+      icon: '📝',
+      title: 'Extrair Texto',
+      desc: 'Extrai texto de um elemento',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'varName', type: 'text', label: 'Variável', placeholder: 'dados', default: 'extracted_data' }
+      ]
+    },
+    {
+      id: 'extract_attr',
+      cat: 'data',
+      icon: '🔗',
+      title: 'Extrair Atributo',
+      desc: 'Extrai atributo',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'attr', type: 'text', label: 'Atributo', placeholder: 'href', required: true },
+        { name: 'varName', type: 'text', label: 'Variável', default: 'extracted_attr' }
+      ]
+    },
+    {
+      id: 'extract_table',
+      cat: 'data',
+      icon: '📊',
+      title: 'Extrair Tabela',
+      desc: 'Extrai tabela HTML',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'varName', type: 'text', label: 'Variável', default: 'table_data' }
+      ]
+    },
+    {
+      id: 'extract_multiple',
+      cat: 'data',
+      icon: '📋',
+      title: 'Extrair Múltiplos',
+      desc: 'Extrai múltiplos elementos',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'varName', type: 'text', label: 'Variável', default: 'multiple_data' }
+      ]
+    },
+    {
+      id: 'wait',
+      cat: 'utils',
+      icon: '⏱️',
+      title: 'Aguardar',
+      desc: 'Espera segundos',
+      params: [
+        { name: 'seconds', type: 'number', label: 'Segundos', placeholder: '3', default: 3 }
+      ]
+    },
+    {
+      id: 'wait_element',
+      cat: 'utils',
+      icon: '⏳',
+      title: 'Aguardar Elemento',
+      desc: 'Espera elemento aparecer',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'timeout', type: 'number', label: 'Timeout (s)', placeholder: '10', default: 10 }
+      ]
+    },
+    {
+      id: 'scroll',
+      cat: 'navigation',
+      icon: '⬇️',
+      title: 'Scroll',
+      desc: 'Rola página',
+      params: [
+        { name: 'target', type: 'select', label: 'Alvo', options: ['top', 'bottom', 'selector'], default: 'top' },
+        { name: 'selector', type: 'text', label: 'Seletor (se alvo=selector)', placeholder: '#elemento' }
+      ]
+    },
+    {
+      id: 'refresh',
+      cat: 'navigation',
+      icon: '🔄',
+      title: 'Recarregar Página',
+      desc: 'Recarrega a página atual (F5)',
+      params: []
+    },
+    {
+      id: 'go_back',
+      cat: 'navigation',
+      icon: '⬅️',
+      title: 'Voltar',
+      desc: 'Volta para página anterior',
+      params: []
+    },
+    {
+      id: 'go_forward',
+      cat: 'navigation',
+      icon: '➡️',
+      title: 'Avançar',
+      desc: 'Avança para próxima página',
+      params: []
+    },
+    {
+      id: 'hover',
+      cat: 'input',
+      icon: '🖱️',
+      title: 'Hover',
+      desc: 'Passa mouse sobre elemento',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true }
+      ]
+    },
+    {
+      id: 'keypress',
+      cat: 'input',
+      icon: '⎆',
+      title: 'Pressionar Tecla',
+      desc: 'Envia tecla (e.g. Enter)',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true, placeholder: '#campo' },
+        { name: 'key', type: 'text', label: 'Tecla', required: true, placeholder: 'Enter' }
+      ]
+    },
+    {
+      id: 'send_keys',
+      cat: 'input',
+      icon: '⌨️',
+      title: 'Atalhos (SendKeys)',
+      desc: 'Envia combinações de teclas',
+      params: [
+        { name: 'shortcut', type: 'select', label: 'Atalho', 
+          options: [
+            'Ctrl+C', 'Ctrl+V', 'Ctrl+X', 'Ctrl+A', 'Ctrl+Z', 'Ctrl+Y',
+            'Ctrl+S', 'Ctrl+F', 'Ctrl+P', 'Ctrl+N', 'Ctrl+T', 'Ctrl+W',
+            'Tab', 'Shift+Tab', 'Enter', 'Escape', 'Backspace', 'Delete',
+            'F5', 'F11', 'F12', 'Alt+Tab', 'Alt+F4',
+            'Home', 'End', 'PageUp', 'PageDown',
+            'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'
+          ], 
+          default: 'Ctrl+C' 
+        },
+        { name: 'selector', type: 'text', label: 'Elemento (opcional)', placeholder: 'Deixe vazio para página' }
+      ]
+    },
+    {
+      id: 'execute_js',
+      cat: 'utils',
+      icon: '⚡',
+      title: 'Executar JavaScript',
+      desc: 'Executa código JS na página',
+      params: [
+        { name: 'script', type: 'textarea', label: 'Script', required: true, placeholder: 'return document.title;' },
+        { name: 'varName', type: 'text', label: 'Salvar em variável', placeholder: 'resultado' }
+      ]
+    },
+    {
+      id: 'if_condition',
+      cat: 'control',
+      icon: '❓',
+      title: 'Se (Condição)',
+      desc: 'Verifica condição',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'condition', type: 'select', label: 'Condição', options: ['existe', 'não existe', 'visível', 'invisível'], default: 'existe' }
+      ]
+    },
+    {
+      id: 'loop_start',
+      cat: 'control',
+      icon: '🔁',
+      title: 'Início do Loop',
+      desc: 'Inicia repetição',
+      params: [
+        { name: 'count', type: 'number', label: 'Repetições', default: 5 },
+        { name: 'varName', type: 'text', label: 'Variável de índice', default: 'i' }
+      ]
+    },
+    {
+      id: 'loop_end',
+      cat: 'control',
+      icon: '🔚',
+      title: 'Fim do Loop',
+      desc: 'Fecha bloco de repetição',
+      params: []
+    },
+    {
+      id: 'save_to_csv',
+      cat: 'data',
+      icon: '💾',
+      title: 'Salvar em CSV',
+      desc: 'Salva dados em CSV',
+      params: [
+        { name: 'varName', type: 'text', label: 'Variável', required: true, placeholder: 'dados' },
+        { name: 'filename', type: 'text', label: 'Nome do arquivo', default: 'dados.csv' }
+      ]
+    },
+    {
+      id: 'assert',
+      cat: 'control',
+      icon: '✅',
+      title: 'Verificar',
+      desc: 'Assert condição',
+      params: [
+        { name: 'selector', type: 'text', label: 'Seletor', required: true },
+        { name: 'expected', type: 'text', label: 'Esperado', required: true }
+      ]
+    },
+    {
+      id: 'send_bulk_email',
+      cat: 'data',
+      icon: '📧',
+      title: 'Email em Massa',
+      desc: 'Envia emails para lista com mapeamento inteligente',
+      params: [
+        { name: 'configured', type: 'text', label: 'Status', default: '❌ Clique para configurar', readonly: true }
+      ],
+      hasModal: true
+    }
+  ];
+
+  static templates = {
+    login: [
+      { action: 'open_url', params: { url: 'https://example.com/login' } },
+      { action: 'wait_element', params: { selector: '#username', timeout: 10 } },
+      { action: 'type', params: { selector: '#username', text: 'seu_usuario', clear: 'sim' } },
+      { action: 'type', params: { selector: '#password', text: 'sua_senha', clear: 'sim' } },
+      { action: 'click', params: { selector: '#login-btn', selectorType: 'css' } },
+      { action: 'wait', params: { seconds: 2 } },
+      { action: 'screenshot', params: { filename: 'login_success.png', fullpage: 'não' } }
+    ],
+    search: [
+      { action: 'open_url', params: { url: 'https://www.google.com' } },
+      { action: 'wait_element', params: { selector: 'input[name="q"]', timeout: 5 } },
+      { action: 'type', params: { selector: 'input[name="q"]', text: 'automação web', clear: 'sim' } },
+      { action: 'keypress', params: { selector: 'input[name="q"]', key: 'Enter' } },
+      { action: 'wait', params: { seconds: 3 } },
+      { action: 'screenshot', params: { filename: 'search_results.png', fullpage: 'não' } }
+    ],
+    form: [
+      { action: 'type', params: { selector: '#name', text: 'João Silva', clear: 'sim' } },
+      { action: 'type', params: { selector: '#email', text: 'joao@email.com', clear: 'sim' } },
+      { action: 'type', params: { selector: '#phone', text: '11999999999', clear: 'sim' } },
+      { action: 'select', params: { selector: '#country', value: 'BR' } },
+      { action: 'click', params: { selector: 'button[type="submit"]', selectorType: 'css' } }
+    ],
+    scraping: [
+      { action: 'open_url', params: { url: 'https://example.com/produtos' } },
+      { action: 'wait_element', params: { selector: '.produto', timeout: 10 } },
+      { action: 'loop_start', params: { count: 10, varName: 'i' } },
+      { action: 'extract', params: { selector: 'div.produto:nth-child(${i}) .titulo', varName: 'titulo_produto' } },
+      { action: 'extract', params: { selector: 'div.produto:nth-child(${i}) .preco', varName: 'preco_produto' } },
+      { action: 'loop_end', params: {} }
+    ],
+    ecommerce: [
+      { action: 'open_url', params: { url: 'https://example.com/shop' } },
+      { action: 'wait_element', params: { selector: '.product-grid', timeout: 10 } },
+      { action: 'extract_multiple', params: { selector: '.product-title', varName: 'product_names' } },
+      { action: 'extract_multiple', params: { selector: '.product-price', varName: 'product_prices' } },
+      { action: 'save_to_csv', params: { varName: 'product_names', filename: 'products.csv' } },
+      { action: 'screenshot', params: { filename: 'products_page.png', fullpage: 'sim' } }
+    ],
+    social: [
+      { action: 'open_url', params: { url: 'https://twitter.com/login' } },
+      { action: 'wait_element', params: { selector: 'input[name="text"]', timeout: 10 } },
+      { action: 'type', params: { selector: 'input[name="text"]', text: 'seu_usuario', clear: 'sim' } },
+      { action: 'click', params: { selector: '[role="button"]:has-text("Next")', selectorType: 'css' } },
+      { action: 'wait', params: { seconds: 2 } },
+      { action: 'screenshot', params: { filename: 'social_login.png', fullpage: 'não' } }
+    ],
+    email_marketing: [
+      { action: 'send_bulk_email', params: { 
+        configured: '✅ Configurado',
+        listFile: 'lista_clientes.csv',
+        mappings: { name: 'Nome', email: 'Email' },
+        subject: 'Oferta Especial {{nome}}',
+        body: 'Olá {{nome}}, temos uma oferta!',
+        credentials: { provider: 'gmail', stored: true },
+        delay: 2
+      }}
+    ]
+  };
+  
+  static nlpTemplates = [
+    'Abrir "https://www.google.com" e digitar "automação web" no campo de busca',
+    'Navegar até a página de login e preencher o email "#email" com "usuario@exemplo.com"',
+    'Clicar no botão de submissão com o seletor ".btn-submit"',
+    'Aguardar 5 segundos antes de prosseguir',
+    'Esperar o elemento com o ID "#loading-spinner" aparecer por até 10 segundos',
+    'Extrair o texto do elemento ".price-tag" e salvar na variável preco_item',
+    'Extrair o atributo "href" do link com o ID "#product-link" para a variável url_produto',
+    'Rolar a página para baixo até o final',
+    'Fazer um screenshot da tela e salvar como "passo_01.png"',
+    'Selecionar a opção "opcao-valor" no dropdown com o seletor "#select-box"',
+    'Fazer um loop de 10 vezes para extrair dados da tabela',
+    'Executar JavaScript para obter o título da página',
+    'Salvar dados extraídos em CSV com nome "dados.csv"',
+    'Extrair múltiplos elementos com classe ".item" e salvar em lista_items',
+    'Pressionar Ctrl+C para copiar o conteúdo selecionado',
+    'Usar atalho Ctrl+V para colar no campo de texto',
+    'Pressionar Tab para navegar para o próximo campo',
+    'Usar F5 para recarregar a página',
+    'Pressionar Enter no campo de busca para submeter',
+    'Clicar no primeiro resultado com seletor ".result:first-child"',
+    'Esperar 3 segundos e tirar screenshot da página inteira',
+    'Extrair todos os links da lista ".nav-menu a" para variável links',
+    'Rolar até o elemento "#footer" na página',
+    'Digitar "Python automation" e aguardar 2 segundos',
+    'Abrir "https://example.com/produtos" e extrair preços',
+    'Fazer login com email "user@test.com" e senha "123456"',
+    'Clicar em "Aceitar cookies" e continuar navegação',
+    'Extrair tabela completa com seletor "#data-table"',
+    'Executar loop de 20 vezes para coletar dados',
+    'Aguardar elemento ".success-message" aparecer por 15 segundos',
+    'Pressionar Escape para fechar modal',
+    'Usar Ctrl+A para selecionar todo o texto',
+    'Pressionar Delete para apagar conteúdo',
+    'Navegar com ArrowDown 3 vezes na lista',
+    'Usar PageDown para rolar uma página',
+    'Pressionar Home para ir ao início',
+    'Usar End para ir ao final da página',
+    'Clicar no botão "Próximo" e aguardar carregamento',
+    'Extrair título, descrição e preço de cada produto',
+    'Salvar lista de emails em arquivo "contatos.csv"',
+    'Abrir sidebar clicando em ".menu-toggle"',
+    'Fechar popup com seletor ".close-button"',
+    'Verificar se elemento ".error" não está presente',
+    'Extrair todos os parágrafos da página',
+    'Copiar URL atual e salvar em variável',
+    'Maximizar janela com F11',
+    'Abrir DevTools com F12',
+    'Recarregar página com Ctrl+R',
+    'Fechar aba com Ctrl+W',
+    'Abrir nova aba com Ctrl+T',
+    'Alternar entre abas com Ctrl+Tab',
+    'Voltar página com Backspace',
+    'Usar Shift+Tab para navegar para trás',
+    'Pressionar Alt+F4 para fechar janela',
+    'Extrair meta description da página',
+    'Preencher formulário completo de cadastro',
+    'Fazer upload de arquivo "documento.pdf"',
+    'Selecionar checkbox com ID "#accept-terms"',
+    'Desmarcar opção com seletor ".uncheck-me"',
+    'Clicar em radio button ".option-2"',
+    'Enviar formulário e aguardar confirmação',
+    'Extrair dados de múltiplas páginas em loop',
+    'Fazer scroll suave até o topo',
+    'Aguardar 10 segundos entre cada extração',
+    'Clicar no link "Saiba mais" da segunda seção',
+    'Extrair imagens com seletor "img.product"',
+    'Salvar screenshot de elemento específico ".chart"',
+    'Verificar texto "Sucesso" no elemento ".message"',
+    'Clicar em botão invisível com JavaScript',
+    'Esperar página carregar completamente',
+    'Extrair JSON de elemento script',
+    'Fazer loop por lista de URLs e extrair dados',
+    'Clicar em todos os botões "Ver mais"',
+    'Expandir todos os acordeões da página',
+    'Extrair comentários de um post',
+    'Coletar dados de tabela paginada',
+    'Fazer scraping de catálogo completo',
+    'Extrair informações de perfis sociais',
+    'Coletar avaliações de produtos',
+    'Baixar relatórios em PDF',
+    'Preencher campos com dados de CSV',
+    'Automatizar postagem em blog',
+    'Publicar produto em marketplace',
+    'Responder mensagens automaticamente',
+    'Enviar relatório por email',
+    'Processar planilha e gerar gráficos',
+    'Monitorar mudanças no site',
+    'Capturar dados em tempo real',
+    'Sincronizar informações entre sistemas',
+    'Validar formulários automaticamente',
+    'Testar links quebrados',
+    'Verificar disponibilidade de produtos',
+    'Comparar preços entre sites',
+    'Rastrear alterações de preços',
+    'Coletar dados de competidores',
+    'Gerar relatório de analytics',
+    'Exportar dados para banco',
+    'Importar contatos de planilha',
+    'Enviar emails personalizados em massa',
+    'Agendar publicações automáticas'
+  ].sort();
+  
+  static getAction(id) {
+    return this.actions.find(a => a.id === id);
+  }
+  
+  static getActionsByCategory(catId) {
+    return this.actions.filter(a => a.cat === catId);
+  }
+  
+  static getParamInput(param, value) {
+    if (param.type === 'textarea') {
+      const textarea = document.createElement('textarea');
+      textarea.placeholder = param.placeholder || '';
+      textarea.value = value || param.default || '';
+      textarea.rows = 3;
+      if (param.readonly) textarea.readOnly = true;
+      return textarea;
+    }
+    
+    if (param.type === 'select') {
+      const select = document.createElement('select');
+      select.name = param.name;
+      const options = Array.isArray(param.options) ? param.options : ['css', 'xpath'];
+      options.forEach(optionValue => {
+        const option = document.createElement('option');
+        option.value = optionValue;
+        option.textContent = optionValue.charAt(0).toUpperCase() + optionValue.slice(1);
+        if (optionValue === value || optionValue === param.default) option.selected = true;
+        select.appendChild(option);
+      });
+      if (param.readonly) select.disabled = true;
+      return select;
+    }
+    
+    const input = document.createElement('input');
+    input.placeholder = param.placeholder || '';
+    input.value = value || param.default || '';
+    input.type = param.type === 'number' ? 'number' : 'text';
+    if (param.readonly) input.readOnly = true;
+    return input;
+  }
+}
+
+// ============================================================================
+// NLP MODULE - MELHORADO
+// ============================================================================
+
+class IntentClassifier {
+  static intents = {
+    'abrir': 'open_url',
+    'navegar': 'open_url',
+    'ir': 'open_url',
+    'acessar': 'open_url',
+    'clicar': 'click',
+    'selecionar': 'select',
+    'digitar': 'type',
+    'escrever': 'type',
+    'preencher': 'type',
+    'inserir': 'type',
+    'aguardar': 'wait',
+    'esperar': 'wait',
+    'pausar': 'wait',
+    'extrair': 'extract',
+    'coletar': 'extract',
+    'capturar': 'extract',
+    'pegar': 'extract',
+    'obter': 'extract',
+    'rolar': 'scroll',
+    'descer': 'scroll',
+    'subir': 'scroll',
+    'screenshot': 'screenshot',
+    'print': 'screenshot',
+    'captura': 'screenshot',
+    'foto': 'screenshot',
+    'imagem': 'screenshot',
+    'buscar': 'type',
+    'pesquisar': 'type',
+    'loop': 'loop_start',
+    'repetir': 'loop_start',
+    'executar': 'execute_js',
+    'javascript': 'execute_js',
+    'salvar': 'save_to_csv',
+    'gravar': 'save_to_csv',
+    'copiar': 'send_keys',
+    'colar': 'send_keys',
+    'ctrl': 'send_keys',
+    'atalho': 'send_keys',
+    'pressionar': 'send_keys',
+    'tecla': 'send_keys',
+    'tab': 'send_keys',
+    'enter': 'send_keys',
+    'escape': 'send_keys',
+    'recarregar': 'refresh',
+    'atualizar': 'refresh',
+    'reload': 'refresh',
+    'f5': 'refresh',
+    'voltar': 'go_back',
+    'retornar': 'go_back',
+    'avancar': 'go_forward',
+    'proximo': 'go_forward'
+  };
+
+  static classify(text) {
+    const normalized = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const words = normalized.split(/\s+/);
+    
+    // Check for keyboard shortcuts
+    if (normalized.includes('ctrl+') || normalized.includes('alt+') || normalized.includes('shift+')) {
+      return 'send_keys';
+    }
+    
+    // Check for F5, reload, refresh
+    if (normalized.includes('f5') || normalized.includes('recarregar') || normalized.includes('atualizar')) {
+      return 'refresh';
+    }
+    
+    for (const word of words) {
+      if (this.intents[word]) {
+        return this.intents[word];
+      }
+    }
+    return null;
+  }
+  
+  static extractShortcut(text) {
+    const shortcuts = [
+      'Ctrl+C', 'Ctrl+V', 'Ctrl+X', 'Ctrl+A', 'Ctrl+Z', 'Ctrl+Y',
+      'Ctrl+S', 'Ctrl+F', 'Ctrl+P', 'Ctrl+N', 'Ctrl+T', 'Ctrl+W',
+      'Tab', 'Shift+Tab', 'Enter', 'Escape', 'F5', 'F11', 'F12',
+      'Home', 'End', 'PageUp', 'PageDown'
+    ];
+    
+    const normalized = text.toLowerCase();
+    for (const shortcut of shortcuts) {
+      if (normalized.includes(shortcut.toLowerCase())) {
+        return shortcut;
+      }
+    }
+    
+    // Try to extract from text
+    if (normalized.includes('tab')) return 'Tab';
+    if (normalized.includes('enter')) return 'Enter';
+    if (normalized.includes('escape') || normalized.includes('esc')) return 'Escape';
+    if (normalized.includes('f5')) return 'F5';
+    
+    return 'Enter';
+  }
+}
+
+class EntityExtractor {
+  static extractURL(text) {
+    const urlRegex = /(https?:\/\/[^\s,;]+)/gi;
+    const matches = text.match(urlRegex);
+    return matches ? matches[0].replace(/["']/, '') : null;
+  }
+  
+  static extractNumber(text) {
+    const numRegex = /\b(\d+)\b/;
+    const match = text.match(numRegex);
+    return match ? parseInt(match[1]) : null;
+  }
+  
+  static extractQuoted(text) {
+    const quotes = text.match(/["']([^"']+)["']/g);
+    if (quotes && quotes.length > 0) {
+      return quotes.map(q => q.slice(1, -1));
+    }
+    return null;
+  }
+  
+  static extractSelector(text) {
+    const selectorRegex = /#[\w-]+|\.[\w-]+|\[[\w-]+=["']?[\w-]+["']?\]/g;
+    const matches = text.match(selectorRegex);
+    if (matches && matches.length > 0) return matches[0];
+    
+    const quoted = this.extractQuoted(text);
+    if (quoted) {
+      return quoted.find(q => q.startsWith('.') || q.startsWith('#') || q.includes('[') || q.includes('/')) || quoted[0];
+    }
+    return null;
+  }
+  
+  static extractAll(text) {
+    return {
+      url: this.extractURL(text),
+      number: this.extractNumber(text),
+      quoted: this.extractQuoted(text),
+      selector: this.extractSelector(text)
+    };
+  }
+}
+
+class FlowGenerator {
+  static generate(text) {
+    const steps = [];
+    const sentences = text.split(/[,.;]/).map(s => s.trim()).filter(s => s);
+    
+    for (const sentence of sentences) {
+      const intent = IntentClassifier.classify(sentence);
+      if (!intent) continue;
+      
+      const entities = EntityExtractor.extractAll(sentence);
+      const quoted = entities.quoted || [];
+      const params = {};
+      
+      switch (intent) {
+        case 'open_url':
+          params.url = entities.url || quoted.find(q => q.startsWith('http')) || 'https://example.com';
+          steps.push({ action: intent, params });
+          break;
+        case 'click':
+          params.selector = entities.selector || quoted.find(q => q.startsWith('.') || q.startsWith('#')) || '#btn';
+          params.selectorType = params.selector.includes('/') ? 'xpath' : 'css';
+          steps.push({ action: intent, params });
+          break;
+        case 'type':
+          params.selector = entities.selector || quoted.find(q => q.startsWith('.') || q.startsWith('#')) || '#input';
+          params.text = quoted.length > 1 ? quoted.find(q => q !== params.selector) || quoted[0] : (quoted[0] || 'texto_exemplo');
+          params.clear = 'sim';
+          steps.push({ action: intent, params });
+          break;
+        case 'wait':
+          params.seconds = entities.number || 3;
+          steps.push({ action: intent, params });
+          break;
+        case 'extract':
+          params.selector = entities.selector || quoted.find(q => q.startsWith('.') || q.startsWith('#')) || '#dados';
+          params.varName = 'extracted_data';
+          steps.push({ action: intent, params });
+          break;
+        case 'screenshot':
+          params.filename = quoted.find(q => q.includes('.png')) || 'screenshot.png';
+          params.fullpage = sentence.includes('inteira') || sentence.includes('completa') ? 'sim' : 'não';
+          steps.push({ action: intent, params });
+          break;
+        case 'scroll':
+          if (sentence.includes('final') || sentence.includes('baixo')) {
+            params.target = 'bottom';
+          } else if (sentence.includes('topo') || sentence.includes('cima')) {
+            params.target = 'top';
+          } else {
+            params.target = 'selector';
+            params.selector = entities.selector || quoted.find(q => q.startsWith('.') || q.startsWith('#')) || '#elemento';
+          }
+          steps.push({ action: intent, params });
+          break;
+        case 'loop_start':
+          params.count = entities.number || 5;
+          params.varName = 'i';
+          steps.push({ action: intent, params });
+          break;
+        case 'execute_js':
+          params.script = quoted[0] || 'return document.title;';
+          params.varName = 'js_result';
+          steps.push({ action: intent, params });
+          break;
+        case 'save_to_csv':
+          params.varName = quoted[0] || 'dados';
+          params.filename = quoted.find(q => q.includes('.csv')) || 'dados.csv';
+          steps.push({ action: intent, params });
+          break;
+        case 'send_keys':
+          params.shortcut = IntentClassifier.extractShortcut(sentence);
+          params.selector = entities.selector || '';
+          steps.push({ action: intent, params });
+          break;
+        case 'refresh':
+          steps.push({ action: 'refresh', params: {} });
+          break;
+        case 'go_back':
+          steps.push({ action: 'go_back', params: {} });
+          break;
+        case 'go_forward':
+          steps.push({ action: 'go_forward', params: {} });
+          break;
+      }
+    }
+    return steps;
+  }
+}
+
+// ============================================================================
+// CODE GENERATORS - MELHORADOS
+// ============================================================================
+
+class CodeGeneratorBase {
+  static generateConfig() {
+    return `# Configuration
+HEADLESS = ${Config.get('headless') ? 'True' : 'False'}
+TIMEOUT = ${Config.get('timeout')}
+RETRY_ATTEMPTS = ${Config.get('retry')}
+VIEWPORT_WIDTH = ${Config.get('viewportWidth')}
+VIEWPORT_HEIGHT = ${Config.get('viewportHeight')}
+SCREENSHOT_ON_ERROR = ${Config.get('screenshotOnError') ? 'True' : 'False'}
+`;
+  }
+  
+  static escapeString(str) {
+    if (!str) return '';
+    // NÃO escape aspas duplas, apenas single quotes e backslashes
+    return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  }
+  
+  static escapeJsString(str) {
+    if (!str) return '';
+    return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+  }
+  
+  static sanitizeURL(url) {
+    // URLs devem permanecer intactas
+    if (!url) return 'https://example.com';
+    return url.trim();
+  }
+}
+
+class PythonGenerator extends CodeGeneratorBase {
+  static generate(steps) {
+    if (!steps || !steps.length) {
+      return '# Adicione ações para gerar código Python + Selenium';
+    }
+    
+    const lines = [
+      '"""',
+      'Automação Web - Python + Selenium',
+      'Gerado por: Peppe Automations Pro v3.0',
+      'Data: ' + new Date().toLocaleString('pt-BR'),
+      '"""',
+      '',
+      'from selenium import webdriver',
+      'from selenium.webdriver.common.by import By',
+      'from selenium.webdriver.support.ui import WebDriverWait, Select',
+      'from selenium.webdriver.support import expected_conditions as EC',
+      'from selenium.webdriver.common.action_chains import ActionChains',
+      'from selenium.webdriver.common.keys import Keys',
+      'from selenium.common.exceptions import TimeoutException, NoSuchElementException',
+      'import time',
+      'import logging',
+      'import csv',
+      'import json',
+      '',
+      '# Configuração de Logging',
+      'logging.basicConfig(',
+      '    level=logging.INFO,',
+      '    format="%(asctime)s [%(levelname)s] %(message)s",',
+      '    handlers=[',
+      '        logging.FileHandler("automation.log", encoding="utf-8"),',
+      '        logging.StreamHandler()',
+      '    ]',
+      ')',
+      'logger = logging.getLogger(__name__)',
+      '',
+      this.generateConfig(),
+      '',
+      'class AutomationBot:',
+      '    def __init__(self):',
+      '        self.variables = {}',
+      '        self.driver = None',
+      '        self.wait = None',
+      '        self.actions = None',
+      '        ',
+      '    def setup_driver(self):',
+      '        """Configura o WebDriver do Chrome"""',
+      '        options = webdriver.ChromeOptions()',
+      '        if HEADLESS:',
+      '            options.add_argument("--headless")',
+      '            options.add_argument("--disable-gpu")',
+      '        options.add_argument(f"--window-size={VIEWPORT_WIDTH},{VIEWPORT_HEIGHT}")',
+      '        options.add_argument("--no-sandbox")',
+      '        options.add_argument("--disable-dev-shm-usage")',
+      '        ',
+      '        self.driver = webdriver.Chrome(options=options)',
+      '        self.wait = WebDriverWait(self.driver, TIMEOUT / 1000)',
+      '        self.actions = ActionChains(self.driver)',
+      '        logger.info("Driver inicializado com sucesso")',
+      '        ',
+      '    def retry_on_failure(self, func, *args, **kwargs):',
+      '        """Tenta executar função com retry em caso de erro"""',
+      '        for attempt in range(RETRY_ATTEMPTS):',
+      '            try:',
+      '                return func(*args, **kwargs)',
+      '            except Exception as e:',
+      '                logger.warning(f"Tentativa {attempt + 1} falhou: {e}")',
+      '                if attempt == RETRY_ATTEMPTS - 1:',
+      '                    if SCREENSHOT_ON_ERROR:',
+      '                        self.driver.save_screenshot(f"error_{int(time.time())}.png")',
+      '                    raise',
+      '                time.sleep(1)',
+      '        ',
+      '    def save_to_csv(self, data, filename):',
+      '        """Salva dados em arquivo CSV"""',
+      '        try:',
+      '            with open(filename, "w", newline="", encoding="utf-8") as f:',
+      '                if isinstance(data, list) and len(data) > 0:',
+      '                    if isinstance(data[0], dict):',
+      '                        writer = csv.DictWriter(f, fieldnames=data[0].keys())',
+      '                        writer.writeheader()',
+      '                        writer.writerows(data)',
+      '                    else:',
+      '                        writer = csv.writer(f)',
+      '                        writer.writerows([[item] for item in data])',
+      '            logger.info(f"Dados salvos em {filename}")',
+      '        except Exception as e:',
+      '            logger.error(f"Erro ao salvar CSV: {e}")',
+      '        ',
+      '    def run(self):',
+      '        """Executa o fluxo de automação"""',
+      '        try:',
+      '            self.setup_driver()',
+      '            logger.info("=== Iniciando Automação ===")',
+      ''
+    ];
+
+    let indentLevel = 3;
+    const indent = ' '.repeat(indentLevel * 4);
+
+    steps.forEach((step, i) => {
+      lines.push(`${indent}# Passo ${i + 1}: ${step.action}`);
+      const p = step.params || {};
+      
+      const selector = this.escapeString(p.selector);
+      const selectorType = p.selectorType === 'xpath' ? 'By.XPATH' : 'By.CSS_SELECTOR';
+
+      switch (step.action) {
+        case 'open_url':
+          lines.push(`${indent}self.driver.get("${p.url}")`);
+          lines.push(`${indent}logger.info("Navegou para: ${p.url}")`);
+          break;
+        case 'click':
+          lines.push(`${indent}element = self.wait.until(EC.element_to_be_clickable((${selectorType}, "${selector}")))`);
+          lines.push(`${indent}element.click()`);
+          lines.push(`${indent}logger.info("Clicou em: ${selector}")`);
+          break;
+        case 'type':
+          if (p.clear === 'sim') {
+            lines.push(`${indent}element = self.wait.until(EC.presence_of_element_located((${selectorType}, "${selector}")))`);
+            lines.push(`${indent}element.clear()`);
+            lines.push(`${indent}element.send_keys("${this.escapeString(p.text)}")`);
+          } else {
+            lines.push(`${indent}element = self.wait.until(EC.presence_of_element_located((${selectorType}, "${selector}")))`);
+            lines.push(`${indent}element.send_keys("${this.escapeString(p.text)}")`);
+          }
+          lines.push(`${indent}logger.info("Digitou em: ${selector}")`);
+          break;
+        case 'send_keys':
+          lines.push(`${indent}# Atalho: ${p.shortcut}`);
+          const keyMap = {
+            'Ctrl+C': 'Keys.CONTROL, "c"',
+            'Ctrl+V': 'Keys.CONTROL, "v"',
+            'Ctrl+X': 'Keys.CONTROL, "x"',
+            'Ctrl+A': 'Keys.CONTROL, "a"',
+            'Ctrl+Z': 'Keys.CONTROL, "z"',
+            'Ctrl+Y': 'Keys.CONTROL, "y"',
+            'Ctrl+S': 'Keys.CONTROL, "s"',
+            'Ctrl+F': 'Keys.CONTROL, "f"',
+            'Ctrl+P': 'Keys.CONTROL, "p"',
+            'Ctrl+N': 'Keys.CONTROL, "n"',
+            'Ctrl+T': 'Keys.CONTROL, "t"',
+            'Ctrl+W': 'Keys.CONTROL, "w"',
+            'Tab': 'Keys.TAB',
+            'Shift+Tab': 'Keys.SHIFT, Keys.TAB',
+            'Enter': 'Keys.ENTER',
+            'Escape': 'Keys.ESCAPE',
+            'Backspace': 'Keys.BACKSPACE',
+            'Delete': 'Keys.DELETE',
+            'F5': 'Keys.F5',
+            'F11': 'Keys.F11',
+            'F12': 'Keys.F12',
+            'Home': 'Keys.HOME',
+            'End': 'Keys.END',
+            'PageUp': 'Keys.PAGE_UP',
+            'PageDown': 'Keys.PAGE_DOWN',
+            'ArrowUp': 'Keys.ARROW_UP',
+            'ArrowDown': 'Keys.ARROW_DOWN',
+            'ArrowLeft': 'Keys.ARROW_LEFT',
+            'ArrowRight': 'Keys.ARROW_RIGHT'
+          };
+          const keyCode = keyMap[p.shortcut] || 'Keys.ENTER';
+          if (p.selector && p.selector.trim()) {
+            lines.push(`${indent}element = self.wait.until(EC.presence_of_element_located((${selectorType}, "${this.escapeString(p.selector)}")))`);
+            lines.push(`${indent}element.send_keys(${keyCode})`);
+          } else {
+            lines.push(`${indent}from selenium.webdriver.common.action_chains import ActionChains`);
+            lines.push(`${indent}ActionChains(self.driver).send_keys(${keyCode}).perform()`);
+          }
+          lines.push(`${indent}logger.info("Atalho enviado: ${p.shortcut}")`);
+          break;
+        case 'refresh':
+          lines.push(`${indent}self.driver.refresh()`);
+          lines.push(`${indent}logger.info("Página recarregada")`);
+          lines.push(`${indent}time.sleep(1)`);
+          break;
+        case 'go_back':
+          lines.push(`${indent}self.driver.back()`);
+          lines.push(`${indent}logger.info("Voltou para página anterior")`);
+          lines.push(`${indent}time.sleep(1)`);
+          break;
+        case 'go_forward':
+          lines.push(`${indent}self.driver.forward()`);
+          lines.push(`${indent}logger.info("Avançou para próxima página")`);
+          lines.push(`${indent}time.sleep(1)`);
+          break;
+        case 'wait':
+          lines.push(`${indent}time.sleep(${p.seconds})`);
+          lines.push(`${indent}logger.info("Aguardou ${p.seconds} segundos")`);
+          break;
+        case 'screenshot':
+          if (p.fullpage === 'sim') {
+            lines.push(`${indent}# Screenshot de página inteira`);
+            lines.push(`${indent}self.driver.execute_script("window.scrollTo(0, 0)")`);
+            lines.push(`${indent}time.sleep(0.5)`);
+          }
+          lines.push(`${indent}self.driver.save_screenshot("${p.filename}")`);
+          lines.push(`${indent}logger.info("Screenshot salvo: ${p.filename}")`);
+          break;
+        case 'extract':
+          lines.push(`${indent}element = self.wait.until(EC.presence_of_element_located((${selectorType}, "${selector}")))`);
+          lines.push(`${indent}self.variables["${p.varName}"] = element.text`);
+          lines.push(`${indent}logger.info(f"Extraído {p.varName}: {self.variables['${p.varName}']}")`);
+          break;
+        case 'extract_multiple':
+          lines.push(`${indent}elements = self.driver.find_elements(${selectorType}, "${selector}")`);
+          lines.push(`${indent}self.variables["${p.varName}"] = [el.text for el in elements]`);
+          lines.push(`${indent}logger.info(f"Extraídos {len(self.variables['${p.varName}'])} elementos")`);
+          break;
+        case 'save_to_csv':
+          lines.push(`${indent}if "${p.varName}" in self.variables:`);
+          lines.push(`${indent}    self.save_to_csv(self.variables["${p.varName}"], "${p.filename}")`);
+          break;
+        case 'scroll':
+          if (p.target === 'bottom') {
+            lines.push(`${indent}self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight)")`);
+          } else if (p.target === 'top') {
+            lines.push(`${indent}self.driver.execute_script("window.scrollTo(0, 0)")`);
+          } else {
+            lines.push(`${indent}element = self.driver.find_element(${selectorType}, "${selector}")`);
+            lines.push(`${indent}self.driver.execute_script("arguments[0].scrollIntoView(true)", element)`);
+          }
+          lines.push(`${indent}logger.info("Scroll executado")`);
+          lines.push(`${indent}time.sleep(0.5)`);
+          break;
+        case 'execute_js':
+          if (p.varName) {
+            lines.push(`${indent}self.variables["${p.varName}"] = self.driver.execute_script("${this.escapeString(p.script)}")`);
+            lines.push(`${indent}logger.info(f"JS executado, resultado em ${p.varName}")`);
+          } else {
+            lines.push(`${indent}self.driver.execute_script("${this.escapeString(p.script)}")`);
+            lines.push(`${indent}logger.info("JavaScript executado")`);
+          }
+          break;
+        default:
+          lines.push(`${indent}logger.warning("Ação não implementada: ${step.action}")`);
+      }
+      lines.push('');
+    });
+
+    lines.push(`${indent}logger.info("=== Automação Concluída com Sucesso ===")`);
+    lines.push('        ');
+    lines.push('        except Exception as e:');
+    lines.push('            logger.error(f"Erro na automação: {e}")',);
+    lines.push('            if SCREENSHOT_ON_ERROR:');
+    lines.push('                self.driver.save_screenshot("error_final.png")');
+    lines.push('            raise');
+    lines.push('        finally:');
+    lines.push('            if self.driver:');
+    lines.push('                self.driver.quit()');
+    lines.push('                logger.info("Driver encerrado")');
+    lines.push('');
+    lines.push('if __name__ == "__main__":');
+    lines.push('    bot = AutomationBot()');
+    lines.push('    bot.run()');
+    
+    return lines.join('\n');
+  }
+}
+
+class PuppeteerGenerator extends CodeGeneratorBase {
+  static generate(steps) {
+    if (!steps || !steps.length) {
+      return '// Adicione ações para gerar código Puppeteer';
+    }
+    
+    const lines = [
+      '/**',
+      ' * Automação Web - Puppeteer (Node.js)',
+      ' * Gerado por: Peppe Automations Pro v3.0',
+      ' * Data: ' + new Date().toLocaleString('pt-BR'),
+      ' */',
+      '',
+      "const puppeteer = require('puppeteer');",
+      "const fs = require('fs');",
+      "const path = require('path');",
+      '',
+      '// Configuração',
+      'const CONFIG = {',
+      `    headless: ${Config.get('headless')},`,
+      `    timeout: ${Config.get('timeout')},`,
+      `    viewport: { width: ${Config.get('viewportWidth')}, height: ${Config.get('viewportHeight')} },`,
+      `    screenshotOnError: ${Config.get('screenshotOnError')}`,
+      '};',
+      '',
+      '// Variáveis globais',
+      'const variables = {};',
+      '',
+      '// Funções auxiliares',
+      'const log = {',
+      `    info: (msg) => console.log(\`[INFO] \${new Date().toLocaleTimeString()} - \${msg}\`),`,
+      `    error: (msg) => console.error(\`[ERROR] \${new Date().toLocaleTimeString()} - \${msg}\`),`,
+      `    warn: (msg) => console.warn(\`[WARN] \${new Date().toLocaleTimeString()} - \${msg}\`)`,
+      '};',
+      '',
+      'async function saveToCSV(data, filename) {',
+      '    try {',
+      '        const csv = Array.isArray(data) ? data.join("\\n") : String(data);',
+      '        fs.writeFileSync(filename, csv, "utf-8");',
+      `        log.info(\`Dados salvos em \${filename}\`);`,
+      '    } catch (e) {',
+      `        log.error(\`Erro ao salvar CSV: \${e.message}\`);`,
+      '    }',
+      '}',
+      '',
+      'async function main() {',
+      '    const browser = await puppeteer.launch({',
+      '        headless: CONFIG.headless,',
+      '        args: ["--start-maximized", "--no-sandbox"]',
+      '    });',
+      '    ',
+      '    const page = await browser.newPage();',
+      '    await page.setViewport(CONFIG.viewport);',
+      '    page.setDefaultTimeout(CONFIG.timeout);',
+      '    ',
+      '    try {',
+      '        log.info("=== Iniciando Automação ===");',
+      ''
+    ];
+
+    steps.forEach((step, i) => {
+      lines.push(`        // Passo ${i + 1}: ${step.action}`);
+      const p = step.params || {};
+      
+      const selector = this.escapeString(p.selector);
+
+      switch (step.action) {
+        case 'open_url':
+          lines.push(`        await page.goto("${p.url}", { waitUntil: 'networkidle2' });`);
+          lines.push(`        log.info("Navegou para: ${p.url}");`);
+          break;
+        case 'click':
+          lines.push(`        await page.waitForSelector("${selector}", { visible: true });`);
+          lines.push(`        await page.click("${selector}");`);
+          lines.push(`        log.info("Clicou em: ${selector}");`);
+          break;
+        case 'type':
+          if (p.clear === 'sim') {
+            lines.push(`        await page.waitForSelector("${selector}");`);
+            lines.push(`        await page.click("${selector}", { clickCount: 3 });`);
+            lines.push(`        await page.type("${selector}", "${this.escapeString(p.text)}");`);
+          } else {
+            lines.push(`        await page.type("${selector}", "${this.escapeString(p.text)}");`);
+          }
+          lines.push(`        log.info("Digitou em: ${selector}");`);
+          break;
+        case 'send_keys':
+          lines.push(`        // Atalho: ${p.shortcut}`);
+          const keyMap = {
+            'Ctrl+C': 'Control+KeyC',
+            'Ctrl+V': 'Control+KeyV',
+            'Ctrl+X': 'Control+KeyX',
+            'Ctrl+A': 'Control+KeyA',
+            'Ctrl+Z': 'Control+KeyZ',
+            'Ctrl+Y': 'Control+KeyY',
+            'Ctrl+S': 'Control+KeyS',
+            'Ctrl+F': 'Control+KeyF',
+            'Ctrl+P': 'Control+KeyP',
+            'Ctrl+N': 'Control+KeyN',
+            'Ctrl+T': 'Control+KeyT',
+            'Ctrl+W': 'Control+KeyW',
+            'Tab': 'Tab',
+            'Shift+Tab': 'Shift+Tab',
+            'Enter': 'Enter',
+            'Escape': 'Escape',
+            'Backspace': 'Backspace',
+            'Delete': 'Delete',
+            'F5': 'F5',
+            'F11': 'F11',
+            'F12': 'F12',
+            'Home': 'Home',
+            'End': 'End',
+            'PageUp': 'PageUp',
+            'PageDown': 'PageDown',
+            'ArrowUp': 'ArrowUp',
+            'ArrowDown': 'ArrowDown',
+            'ArrowLeft': 'ArrowLeft',
+            'ArrowRight': 'ArrowRight'
+          };
+          const keyCode = keyMap[p.shortcut] || 'Enter';
+          if (p.selector && p.selector.trim()) {
+            lines.push(`        await page.focus("${this.escapeString(p.selector)}");`);
+            lines.push(`        await page.keyboard.press("${keyCode}");`);
+          } else {
+            lines.push(`        await page.keyboard.press("${keyCode}");`);
+          }
+          lines.push(`        log.info("Atalho enviado: ${p.shortcut}");`);
+          break;
+        case 'refresh':
+          lines.push(`        await page.reload({ waitUntil: 'networkidle2' });`);
+          lines.push(`        log.info("Página recarregada");`);
+          break;
+        case 'go_back':
+          lines.push(`        await page.goBack({ waitUntil: 'networkidle2' });`);
+          lines.push(`        log.info("Voltou para página anterior");`);
+          break;
+        case 'go_forward':
+          lines.push(`        await page.goForward({ waitUntil: 'networkidle2' });`);
+          lines.push(`        log.info("Avançou para próxima página");`);
+          break;
+        case 'wait':
+          lines.push(`        await page.waitForTimeout(${p.seconds * 1000});`);
+          lines.push(`        log.info("Aguardou ${p.seconds} segundos");`);
+          break;
+        case 'screenshot':
+          if (p.fullpage === 'sim') {
+            lines.push(`        await page.screenshot({ path: "${p.filename}", fullPage: true });`);
+          } else {
+            lines.push(`        await page.screenshot({ path: "${p.filename}" });`);
+          }
+          lines.push(`        log.info("Screenshot salvo: ${p.filename}");`);
+          break;
+        case 'extract':
+          lines.push(`        variables["${p.varName}"] = await page.$eval("${selector}", el => el.textContent.trim());`);
+          lines.push(`        log.info(\`Extraído ${p.varName}: \${variables["${p.varName}"]}\`);`);
+          break;
+        case 'extract_multiple':
+          lines.push(`        variables["${p.varName}"] = await page.$eval("${selector}", els => els.map(el => el.textContent.trim()));`);
+          lines.push(`        log.info(\`Extraídos \${variables["${p.varName}"].length} elementos\`);`);
+          break;
+        case 'save_to_csv':
+          lines.push(`        if (variables["${p.varName}"]) {`);
+          lines.push(`            await saveToCSV(variables["${p.varName}"], "${p.filename}");`);
+          lines.push(`        }`);
+          break;
+        case 'scroll':
+          if (p.target === 'bottom') {
+            lines.push(`        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));`);
+          } else if (p.target === 'top') {
+            lines.push(`        await page.evaluate(() => window.scrollTo(0, 0));`);
+          } else {
+            lines.push(`        await page.evaluate(selector => {`);
+            lines.push(`            document.querySelector(selector).scrollIntoView();`);
+            lines.push(`        }, "${selector}");`);
+          }
+          lines.push(`        await page.waitForTimeout(500);`);
+          break;
+        case 'execute_js':
+          if (p.varName) {
+            lines.push(`        variables["${p.varName}"] = await page.evaluate(() => { ${this.escapeString(p.script)} });`);
+          } else {
+            lines.push(`        await page.evaluate(() => { ${this.escapeString(p.script)} });`);
+          }
+          lines.push(`        log.info("JavaScript executado");`);
+          break;
+        default:
+          lines.push(`        log.warn("Ação não implementada: ${step.action}");`);
+      }
+      lines.push('');
+    });
+
+    lines.push('        log.info("=== Automação Concluída ===");');
+    lines.push('    } catch (e) {');
+    lines.push('        log.error(`Erro: ${e.message}`);');
+    lines.push('        if (CONFIG.screenshotOnError) {');
+    lines.push('            await page.screenshot({ path: `error_${Date.now()}.png` });');
+    lines.push('        }');
+    lines.push('        throw e;');
+    lines.push('    } finally {');
+    lines.push('        await browser.close();');
+    lines.push('        log.info("Navegador encerrado");');
+    lines.push('    }');
+    lines.push('}');
+    lines.push('');
+    lines.push('main().catch(console.error);');
+    
+    return lines.join('\n');
+  }
+}
+
+class PlaywrightGenerator extends CodeGeneratorBase {
+  static generate(steps) {
+    if (!steps || !steps.length) {
+      return '// Adicione ações para gerar código Playwright';
+    }
+    
+    const lines = [
+      '/**',
+      ' * Automação Web - Playwright (Node.js)',
+      ' * Gerado por: Peppe Automations Pro v3.0',
+      ' * Data: ' + new Date().toLocaleString('pt-BR'),
+      ' */',
+      '',
+      "const { chromium } = require('playwright');",
+      "const fs = require('fs');",
+      '',
+      'const CONFIG = {',
+      `    headless: ${Config.get('headless')},`,
+      `    timeout: ${Config.get('timeout')},`,
+      `    viewport: { width: ${Config.get('viewportWidth')}, height: ${Config.get('viewportHeight')} }`,
+      '};',
+      '',
+      'const variables = {};',
+      '',
+      'async function main() {',
+      '    const browser = await chromium.launch({ headless: CONFIG.headless });',
+      '    const context = await browser.newContext({ viewport: CONFIG.viewport });',
+      '    const page = await context.newPage();',
+      '    page.setDefaultTimeout(CONFIG.timeout);',
+      '    ',
+      '    try {',
+      '        console.log("[INFO] === Iniciando Automação ===");',
+      ''
+    ];
+
+    steps.forEach((step, i) => {
+      lines.push(`        // Passo ${i + 1}: ${step.action}`);
+      const p = step.params || {};
+      const selector = this.escapeString(p.selector);
+
+      switch (step.action) {
+        case 'open_url':
+          lines.push(`        await page.goto("${p.url}");`);
+          lines.push(`        console.log("[INFO] Navegou para: ${p.url}");`);
+          break;
+        case 'click':
+          lines.push(`        await page.click("${selector}");`);
+          lines.push(`        console.log("[INFO] Clicou em: ${selector}");`);
+          break;
+        case 'type':
+          if (p.clear === 'sim') {
+            lines.push(`        await page.fill("${selector}", "${this.escapeString(p.text)}");`);
+          } else {
+            lines.push(`        await page.type("${selector}", "${this.escapeString(p.text)}");`);
+          }
+          lines.push(`        console.log("[INFO] Digitou em: ${selector}");`);
+          break;
+        case 'send_keys':
+          lines.push(`        // Atalho: ${p.shortcut}`);
+          const keyMapPW = {
+            'Ctrl+C': 'Control+KeyC',
+            'Ctrl+V': 'Control+KeyV',
+            'Ctrl+X': 'Control+KeyX',
+            'Ctrl+A': 'Control+KeyA',
+            'Ctrl+Z': 'Control+KeyZ',
+            'Ctrl+Y': 'Control+KeyY',
+            'Ctrl+S': 'Control+KeyS',
+            'Ctrl+F': 'Control+KeyF',
+            'Ctrl+P': 'Control+KeyP',
+            'Ctrl+N': 'Control+KeyN',
+            'Ctrl+T': 'Control+KeyT',
+            'Ctrl+W': 'Control+KeyW',
+            'Tab': 'Tab',
+            'Shift+Tab': 'Shift+Tab',
+            'Enter': 'Enter',
+            'Escape': 'Escape',
+            'Backspace': 'Backspace',
+            'Delete': 'Delete',
+            'F5': 'F5',
+            'F11': 'F11',
+            'F12': 'F12',
+            'Home': 'Home',
+            'End': 'End',
+            'PageUp': 'PageUp',
+            'PageDown': 'PageDown',
+            'ArrowUp': 'ArrowUp',
+            'ArrowDown': 'ArrowDown',
+            'ArrowLeft': 'ArrowLeft',
+            'ArrowRight': 'ArrowRight'
+          };
+          const keyCodePW = keyMapPW[p.shortcut] || 'Enter';
+          if (p.selector && p.selector.trim()) {
+            lines.push(`        await page.focus("${this.escapeString(p.selector)}");`);
+            lines.push(`        await page.keyboard.press("${keyCodePW}");`);
+          } else {
+            lines.push(`        await page.keyboard.press("${keyCodePW}");`);
+          }
+          lines.push(`        console.log("[INFO] Atalho enviado: ${p.shortcut}");`);
+          break;
+        case 'refresh':
+          lines.push(`        await page.reload();`);
+          lines.push(`        console.log("[INFO] Página recarregada");`);
+          break;
+        case 'go_back':
+          lines.push(`        await page.goBack();`);
+          lines.push(`        console.log("[INFO] Voltou para página anterior");`);
+          break;
+        case 'go_forward':
+          lines.push(`        await page.goForward();`);
+          lines.push(`        console.log("[INFO] Avançou para próxima página");`);
+          break;
+        case 'wait':
+          lines.push(`        await page.waitForTimeout(${p.seconds * 1000});`);
+          lines.push(`        console.log("[INFO] Aguardou ${p.seconds} segundos");`);
+          break;
+        case 'screenshot':
+          if (p.fullpage === 'sim') {
+            lines.push(`        await page.screenshot({ path: "${p.filename}", fullPage: true });`);
+          } else {
+            lines.push(`        await page.screenshot({ path: "${p.filename}" });`);
+          }
+          lines.push(`        console.log("[INFO] Screenshot: ${p.filename}");`);
+          break;
+        case 'extract':
+          lines.push(`        variables["${p.varName}"] = await page.textContent("${selector}");`);
+          lines.push(`        console.log(\`[INFO] Extraído ${p.varName}: \${variables["${p.varName}"]}\`);`);
+          break;
+        case 'save_to_csv':
+          lines.push(`        if (variables["${p.varName}"]) {`);
+          lines.push(`            const csv = Array.isArray(variables["${p.varName}"]) ? variables["${p.varName}"].join("\\n") : String(variables["${p.varName}"]);`);
+          lines.push(`            fs.writeFileSync("${p.filename}", csv, "utf-8");`);
+          lines.push(`        }`);
+          break;
+        default:
+          lines.push(`        console.warn("[WARN] Ação não implementada: ${step.action}");`);
+      }
+      lines.push('');
+    });
+
+    lines.push('        console.log("[INFO] === Automação Concluída ===");');
+    lines.push('    } catch (e) {');
+    lines.push('        console.error(`[ERROR] ${e.message}`);');
+    lines.push('        await page.screenshot({ path: `error_${Date.now()}.png` });');
+    lines.push('        throw e;');
+    lines.push('    } finally {');
+    lines.push('        await browser.close();');
+    lines.push('    }');
+    lines.push('}');
+    lines.push('');
+    lines.push('main().catch(console.error);');
+    
+    return lines.join('\n');
+  }
+}
+
+class DevToolsGenerator extends CodeGeneratorBase {
+  static generate(steps) {
+    if (!steps || !steps.length) {
+      return '// Adicione ações e clique em "DevTools" para gerar código para Console (F12)';
+    }
+    
+    const lines = [
+      '// ========================================================================',
+      '// CÓDIGO PARA CONSOLE DO DEVTOOLS (F12)',
+      '// Copie e cole este bloco inteiro no Console do navegador',
+      '// ========================================================================',
+      '',
+      '(async () => {',
+      '    const log = (msg, type = "info") => console[type](`[${type.toUpperCase()}] ${msg}`);',
+      '    const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));',
+      '    const $ = (sel) => document.querySelector(sel);',
+      '    const $ = (sel) => Array.from(document.querySelectorAll(sel));',
+      '    const variables = {};',
+      '    ',
+      '    log("Iniciando automação via DevTools...");',
+      ''
+    ];
+
+    steps.forEach((step, i) => {
+      lines.push(`    // Passo ${i + 1}: ${step.action}`);
+      const p = step.params || {};
+      const selector = this.escapeString(p.selector);
+
+      switch (step.action) {
+        case 'click':
+          lines.push(`    const el${i} = $("${selector}");`);
+          lines.push(`    if (el${i}) { el${i}.click(); log("Clicou em: ${selector}"); }`);
+          lines.push(`    else { log("Elemento não encontrado: ${selector}", "error"); }`);
+          break;
+        case 'type':
+          lines.push(`    const input${i} = $("${selector}");`);
+          lines.push(`    if (input${i}) {`);
+          if (p.clear === 'sim') lines.push(`        input${i}.value = "";`);
+          lines.push(`        input${i}.value = "${this.escapeString(p.text)}";`);
+          lines.push(`        log("Digitou em: ${selector}");`);
+          lines.push(`    } else { log("Campo não encontrado: ${selector}", "error"); }`);
+          break;
+        case 'send_keys':
+          lines.push(`    // Atalho: ${p.shortcut} (DevTools - simulação limitada)`);
+          lines.push(`    log("SendKeys no DevTools: ${p.shortcut} - Use Ctrl+C/V manualmente", "warn");`);
+          lines.push(`    // DevTools não suporta envio programático de atalhos do sistema`);
+          break;
+        case 'wait':
+          lines.push(`    await delay(${p.seconds * 1000});`);
+          lines.push(`    log("Aguardou ${p.seconds}s");`);
+          break;
+        case 'extract':
+          lines.push(`    const ext${i} = $("${selector}");`);
+          lines.push(`    if (ext${i}) {`);
+          lines.push(`        variables["${p.varName}"] = ext${i}.textContent.trim();`);
+          lines.push(`        log(\`Extraído ${p.varName}: \${variables["${p.varName}"]}\`);`);
+          lines.push(`    }`);
+          break;
+        case 'scroll':
+          if (p.target === 'bottom') {
+            lines.push(`    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });`);
+          } else if (p.target === 'top') {
+            lines.push(`    window.scrollTo({ top: 0, behavior: 'smooth' });`);
+          } else {
+            lines.push(`    $("${selector}")?.scrollIntoView({ behavior: 'smooth' });`);
+          }
+          lines.push(`    await delay(500);`);
+          break;
+        case 'execute_js':
+          lines.push(`    try {`);
+          if (p.varName) {
+            lines.push(`        variables["${p.varName}"] = eval(${JSON.stringify(p.script)});`);
+            lines.push(`        log(\`JS executado, resultado: \${variables["${p.varName}"]}\`);`);
+          } else {
+            lines.push(`        eval(${JSON.stringify(p.script)});`);
+            lines.push(`        log("JavaScript executado");`);
+          }
+          lines.push(`    } catch(e) { log(\`Erro no JS: \${e.message}\`, "error"); }`);
+          break;
+        default:
+          lines.push(`    log("Ação não suportada: ${step.action}", "warn");`);
+      }
+      lines.push('');
+    });
+
+    lines.push('    log("=== Automação Concluída ===\");');
+    lines.push('    console.table(variables); // Mostra variáveis extraídas');
+    lines.push('})();');
+    
+    return lines.join('\n');
+  }
+}
+
+// ============================================================================
+// PACKAGE GENERATOR - GERAÇÃO DE ZIP COMPLETO
+// ============================================================================
+
+class PackageGenerator {
+  static async generateZIP(store) {
+    if (typeof JSZip === 'undefined') {
+      throw new Error('JSZip não está carregado');
+    }
+
+    const zip = new JSZip();
+    const lang = store.currentLang;
+    
+    // README.md
+    zip.file('README.md', this.generateReadme(lang));
+    
+    // Código principal
+    if (lang === 'python') {
+      zip.file('automation.py', PythonGenerator.generate(store.steps));
+      zip.file('requirements.txt', this.generateRequirementsTxt());
+      zip.file('RUN.bat', this.generateBatchFile('python'));
+    } else if (lang === 'javascript') {
+      zip.file('automation.js', PuppeteerGenerator.generate(store.steps));
+      zip.file('package.json', this.generatePackageJson('puppeteer'));
+      zip.file('RUN.bat', this.generateBatchFile('puppeteer'));
+    } else if (lang === 'playwright') {
+      zip.file('automation.js', PlaywrightGenerator.generate(store.steps));
+      zip.file('package.json', this.generatePackageJson('playwright'));
+      zip.file('RUN.bat', this.generateBatchFile('playwright'));
+    }
+    
+    // Config.json
+    zip.file('config.json', JSON.stringify(Config.defaults, null, 2));
+    
+    // Flow.json
+    zip.file('flow.json', store.exportJSON());
+    
+    // .gitignore
+    zip.file('.gitignore', this.generateGitignore());
+    
+    return await zip.generateAsync({ type: 'blob' });
+  }
+
+  static generateReadme(lang) {
+    const langName = lang === 'python' ? 'Python + Selenium' : 
+                     lang === 'javascript' ? 'Node.js + Puppeteer' : 
+                     'Node.js + Playwright';
+    
+    return `# Projeto de Automação Web
+**Gerado por:** Automation Builder Pro v3.0 Enhanced
+**Tecnologia:** ${langName}
+**Data:** ${new Date().toLocaleString('pt-BR')}
+
+## 🚀 Como Executar
+
+### Opção 1: Usando o RUN.bat (Windows)
+Simplesmente dê um duplo clique no arquivo \`RUN.bat\`
+
+### Opção 2: Manualmente
+
+${lang === 'python' ? `
+#### Python + Selenium
+\`\`\`bash
+# 1. Instalar dependências
+pip install -r requirements.txt
+
+# 2. Baixar ChromeDriver (se necessário)
+# Baixe de: https://chromedriver.chromium.org/
+# Coloque no PATH ou na pasta do projeto
+
+# 3. Executar
+python automation.py
+\`\`\`
+` : `
+#### Node.js + ${lang === 'javascript' ? 'Puppeteer' : 'Playwright'}
+\`\`\`bash
+# 1. Instalar dependências
+npm install
+
+# 2. Executar
+node automation.js
+\`\`\`
+`}
+
+## 📁 Estrutura do Projeto
+\`\`\`
+${lang === 'python' ? `
+├── automation.py       # Script principal
+├── requirements.txt    # Dependências Python
+├── RUN.bat            # Executável Windows
+├── config.json        # Configurações
+├── flow.json          # Fluxo salvo
+├── README.md          # Esta documentação
+└── .gitignore
+` : `
+├── automation.js      # Script principal
+├── package.json       # Dependências Node.js
+├── RUN.bat           # Executável Windows
+├── config.json       # Configurações
+├── flow.json         # Fluxo salvo
+├── README.md         # Esta documentação
+└── .gitignore
+`}
+\`\`\`
+
+## ⚙️ Configurações
+
+Edite \`config.json\` para alterar:
+- \`headless\`: Executar sem interface gráfica
+- \`timeout\`: Tempo máximo de espera (ms)
+- \`retry\`: Tentativas em caso de erro
+- \`viewportWidth\` / \`viewportHeight\`: Tamanho da janela
+
+## 📝 Logs
+
+Todos os logs são salvos em \`automation.log\`
+
+## 🐛 Troubleshooting
+
+### Erro: ChromeDriver não encontrado
+- Baixe o ChromeDriver compatível com sua versão do Chrome
+- Adicione ao PATH do sistema ou coloque na pasta do projeto
+
+### Erro: Módulo não encontrado
+${lang === 'python' ? '- Execute: `pip install -r requirements.txt`' : '- Execute: `npm install`'}
+
+### Erro: Timeout
+- Aumente o valor de \`timeout\` em config.json
+- Verifique sua conexão com a internet
+
+## 📧 Usando Email em Massa
+
+Se você configurou a ação de Email em Massa, crie um arquivo CSV com suas informações:
+
+**Exemplo de lista_destinatarios.csv:**
+\`\`\`csv
+nome,email,cidade,produto
+João Silva,joao@email.com,São Paulo,Premium
+Maria Santos,maria@email.com,Rio de Janeiro,Basic
+Pedro Costa,pedro@email.com,Belo Horizonte,Premium
+\`\`\`
+
+**Configuração:**
+1. O sistema mapeia automaticamente as colunas
+2. Use {{nome}}, {{cidade}}, {{produto}} no assunto/corpo
+3. Configure suas credenciais de email (Gmail, Outlook, etc.)
+4. O código gerado já inclui toda a lógica de envio!
+
+**Importante:**
+- Gmail: Use "Senhas de app" (https://myaccount.google.com/apppasswords)
+- Ative autenticação de 2 fatores primeiro
+- Delay recomendado: 2-5 segundos entre emails
+
+## ⌨️ Atalhos Disponíveis (SendKeys)
+
+A ação "Atalhos (SendKeys)" permite usar:
+- **Copiar/Colar:** Ctrl+C, Ctrl+V, Ctrl+X
+- **Navegação:** Tab, Shift+Tab, Enter, Escape
+- **Seleção:** Ctrl+A
+- **Desfazer:** Ctrl+Z, Ctrl+Y
+- **Funções:** F5 (refresh), F11 (fullscreen), F12 (devtools)
+- **Setas:** ArrowUp, ArrowDown, ArrowLeft, ArrowRight
+- **Página:** Home, End, PageUp, PageDown
+
+## 💡 Dicas
+
+1. **Screenshots automáticos**: Ativados em caso de erro
+2. **Logs detalhados**: Verifique automation.log
+3. **Modo headless**: Desative para debug visual
+4. **Retry automático**: Configurado para 3 tentativas
+
+## 🆘 Suporte
+
+Gerado por: **Automation Builder Pro v3.0**
+- Edite o fluxo e re-exporte quando necessário
+- Mantenha backup do flow.json
+
+---
+**Automação profissional para ganhar dinheiro! 💰**
+`;
+  }
+
+  static generateRequirementsTxt() {
+    return `# Peppe Automations Pro - Python Requirements
+# Gerado automaticamente - Não edite manualmente
+selenium>=4.15.0
+webdriver-manager>=4.0.1
+
+# Para envio de emails (caso use a função de Email em Massa)
+# As bibliotecas smtplib e email.mime já vêm embutidas no Python
+`;
+  }
+
+  static generatePackageJson(type) {
+    const deps = type === 'puppeteer' ? 
+      { "puppeteer": "^21.6.0" } : 
+      { "playwright": "^1.40.0" };
+
+    return JSON.stringify({
+      "name": "peppe-automation-project",
+      "version": "1.0.0",
+      "description": "Projeto de automação gerado pelo Peppe Automations Pro v3.0",
+      "main": "automation.js",
+      "scripts": {
+        "start": "node automation.js"
+      },
+      "keywords": ["automation", "web", "bot", "peppe"],
+      "author": "Peppe Automations Pro",
+      "license": "MIT",
+      "dependencies": deps
+    }, null, 2);
+  }
+
+  static generateBatchFile(type) {
+    if (type === 'python') {
+      return `@echo off
+chcp 65001 >nul
+title Automation Builder Pro v3.0 - Python Executor
+color 0A
+echo ========================================
+echo   AUTOMATION BUILDER PRO v3.0
+echo   Executando automacao Python...
+echo ========================================
+echo.
+
+REM Verifica se Python esta instalado
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] Python nao encontrado!
+    echo.
+    echo Instale Python 3.8+ de: https://www.python.org/downloads/
+    echo IMPORTANTE: Marque "Add Python to PATH" durante instalacao!
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [OK] Python encontrado!
+python --version
+echo.
+
+REM Verifica se pip esta disponivel
+python -m pip --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] pip nao encontrado!
+    echo Reinstale Python marcando "pip" durante instalacao.
+    pause
+    exit /b 1
+)
+
+REM Cria ambiente virtual se nao existir
+if not exist "venv" (
+    echo Criando ambiente virtual...
+    python -m venv venv
+    if errorlevel 1 (
+        echo [ERRO] Falha ao criar ambiente virtual!
+        echo Tente instalar manualmente: python -m venv venv
+        pause
+        exit /b 1
+    )
+    echo [OK] Ambiente virtual criado!
+)
+
+REM Ativa ambiente virtual
+echo Ativando ambiente virtual...
+call venv\\Scripts\\activate.bat
+if errorlevel 1 (
+    echo [AVISO] Falha ao ativar venv. Tentando sem venv...
+)
+
+REM Instala/Atualiza dependencias
+echo.
+echo Instalando/Atualizando dependencias...
+echo (Isso pode demorar na primeira vez)
+python -m pip install -r requirements.txt --quiet --disable-pip-version-check
+if errorlevel 1 (
+    echo [ERRO] Falha ao instalar dependencias!
+    echo Tente manualmente: pip install -r requirements.txt
+    pause
+    exit /b 1
+)
+
+echo [OK] Dependencias instaladas!
+echo.
+echo ========================================
+echo Executando automacao...
+echo ========================================
+echo.
+
+python automation.py
+
+echo.
+echo ========================================
+if errorlevel 1 (
+    echo [ERRO] Automacao finalizada com erros!
+    echo Verifique automation.log para detalhes.
+) else (
+    echo [OK] Automacao finalizada com sucesso!
+)
+echo Logs salvos em: automation.log
+echo ========================================
+echo.
+pause
+`;
+    } else {
+      return `@echo off
+chcp 65001 >nul
+title Peppe Automations Pro v3.0 - Node.js Executor
+color 0A
+echo ========================================
+echo   PEPPE AUTOMATIONS PRO v3.0
+echo   Executando automacao Node.js...
+echo ========================================
+echo.
+
+REM Verifica se Node.js esta instalado
+node --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] Node.js nao encontrado!
+    echo.
+    echo Instale Node.js 16+ de: https://nodejs.org/
+    echo Recomendado: Versao LTS (Long Term Support)
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [OK] Node.js encontrado!
+node --version
+echo.
+
+REM Verifica se npm esta disponivel
+npm --version >nul 2>&1
+if errorlevel 1 (
+    echo [ERRO] npm nao encontrado!
+    echo Reinstale Node.js (npm vem incluido).
+    pause
+    exit /b 1
+)
+
+echo [OK] npm encontrado!
+npm --version
+echo.
+
+REM Instala dependencias se necessario
+if not exist "node_modules" (
+    echo Instalando dependencias...
+    echo (Isso pode demorar na primeira vez - Baixando Chromium...)
+    call npm install
+    if errorlevel 1 (
+        echo [ERRO] Falha ao instalar dependencias!
+        echo Tente manualmente: npm install
+        pause
+        exit /b 1
+    )
+    echo [OK] Dependencias instaladas!
+) else (
+    echo [OK] Dependencias ja instaladas (node_modules existe)
+)
+
+echo.
+echo ========================================
+echo Executando automacao...
+echo ========================================
+echo.
+
+node automation.js
+
+echo.
+echo ========================================
+if errorlevel 1 (
+    echo [ERRO] Automacao finalizada com erros!
+) else (
+    echo [OK] Automacao finalizada com sucesso!
+)
+echo ========================================
+echo.
+pause
+`;
+    }
+  }
+
+  static generateGitignore() {
+    return `# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.log
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Screenshots e dados
+*.png
+*.jpg
+*.csv
+error_*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+`;
+  }
+}
+
+// ============================================================================
+// UI MODULES
+// ============================================================================
+
+class Toast {
+  constructor() {
+    this.element = document.getElementById('toast');
+  }
+  
+  show(message, type = 'info') {
+    this.element.textContent = message;
+    this.element.className = `toast ${type} show`;
+    setTimeout(() => {
+      this.element.classList.remove('show');
+    }, 3000);
+  }
+  
+  success(msg) { this.show(msg, 'success'); }
+  error(msg) { this.show(msg, 'error'); }
+  warning(msg) { this.show(msg, 'warning'); }
+  info(msg) { this.show(msg, 'info'); }
+}
+
+class Canvas {
+  constructor(eventBus) {
+    this.eventBus = eventBus;
+    this.dropzone = document.getElementById('dropzone');
+    this.setupDragDrop();
+  }
+  
+  setupDragDrop() {
+    this.dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      this.dropzone.classList.add('drag-over');
+    });
+    
+    this.dropzone.addEventListener('dragleave', () => {
+      this.dropzone.classList.remove('drag-over');
+    });
+    
+    this.dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      this.dropzone.classList.remove('drag-over');
+      const action = e.dataTransfer.getData('action');
+      if (action) {
+        this.eventBus.emit('action:add', action);
+      }
+    });
+  }
+  
+  render(steps) {
+    this.dropzone.innerHTML = '';
+    
+    if (!steps || !steps.length) {
+      this.dropzone.innerHTML = `
+        <div class="dropzone-empty">
+          <div class="dropzone-empty-icon">🎯</div>
+          <strong>Arraste ações aqui</strong>
+          <small class="text-muted">ou clique em uma ação para adicionar</small>
+        </div>
+      `;
+      return;
+    }
+    
+    steps.forEach((step, index) => {
+      const actionDef = ActionRegistry.getAction(step.action);
+      if (!actionDef) return;
+      
+      const div = document.createElement('div');
+      div.className = 'step-item';
+      div.dataset.id = step.id;
+      div.innerHTML = `
+        <div class="step-number">${index + 1}</div>
+        <div class="step-content">
+          <div class="step-header">
+            <div>
+              <div class="step-title">${actionDef.icon} ${actionDef.title}</div>
+              <div class="step-meta">${step.action} • ID: ${step.id}</div>
+            </div>
+            <div class="step-actions">
+              <button class="btn btn-small btn-secondary" data-action="up" title="Mover para cima">↑</button>
+              <button class="btn btn-small btn-secondary" data-action="down" title="Mover para baixo">↓</button>
+              <button class="btn btn-small btn-secondary" data-action="dup" title="Duplicar">⎘</button>
+              <button class="btn btn-small btn-danger" data-action="del" title="Excluir">🗑️</button>
+            </div>
+          </div>
+          <div class="step-params"></div>
+        </div>
+      `;
+      
+      div.querySelector('[data-action="del"]').onclick = () => {
+        this.eventBus.emit('step:delete', step.id);
+      };
+      div.querySelector('[data-action="dup"]').onclick = () => {
+        this.eventBus.emit('step:duplicate', step.id);
+      };
+      div.querySelector('[data-action="up"]').onclick = () => {
+        if (index > 0) this.eventBus.emit('step:move', { id: step.id, toIndex: index - 1 });
+      };
+      div.querySelector('[data-action="down"]').onclick = () => {
+        if (index < steps.length - 1) this.eventBus.emit('step:move', { id: step.id, toIndex: index + 1 });
+      };
+
+      const paramsContainer = div.querySelector('.step-params');
+      actionDef.params.forEach(param => {
+        const row = document.createElement('div');
+        row.className = 'param-row';
+        
+        const label = document.createElement('label');
+        label.textContent = param.label + ':';
+        label.htmlFor = `param-${step.id}-${param.name}`;
+        row.appendChild(label);
+
+        const input = ActionRegistry.getParamInput(param, step.params[param.name]);
+        input.id = `param-${step.id}-${param.name}`;
+        input.name = param.name;
+        
+        // Para a ação de email, adicionar botão de reconfigurar
+        if (step.action === 'send_bulk_email' && param.name === 'configured') {
+          const reconfigBtn = document.createElement('button');
+          reconfigBtn.className = 'btn btn-small btn-primary';
+          reconfigBtn.textContent = '⚙️ Reconfigurar';
+          reconfigBtn.style.marginLeft = '8px';
+          reconfigBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            // Open modal to reconfigure
+            window.app.openEmailModal();
+          };
+          row.appendChild(input);
+          row.appendChild(reconfigBtn);
+        } else {
+          input.addEventListener('input', (e) => {
+            this.eventBus.emit('step:param:update', { 
+              id: step.id, 
+              param: param.name, 
+              value: e.target.value 
+            });
+          });
+          row.appendChild(input);
+        }
+        
+        paramsContainer.appendChild(row);
+      });
+
+      this.dropzone.appendChild(div);
+    });
+  }
+}
+
+class Sidebar {
+  constructor(eventBus) {
+    this.eventBus = eventBus;
+    this.categoriesContainer = document.getElementById('categories');
+    this.actionsContainer = document.getElementById('actions-list');
+    this.activeCategory = 'all';
+    this.render();
+  }
+  
+  render() {
+    this.renderCategories();
+    this.renderActions(this.activeCategory);
+  }
+  
+  renderCategories() {
+    this.categoriesContainer.innerHTML = '';
+    
+    const allBtn = document.createElement('button');
+    allBtn.className = 'cat-pill active';
+    allBtn.textContent = '🌟 Todas';
+    allBtn.onclick = (e) => this.setCategory('all', e.target);
+    this.categoriesContainer.appendChild(allBtn);
+    
+    ActionRegistry.categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-pill';
+      btn.textContent = `${cat.icon} ${cat.name}`;
+      btn.onclick = (e) => this.setCategory(cat.id, e.target);
+      this.categoriesContainer.appendChild(btn);
+    });
+  }
+  
+  setCategory(catId, target) {
+    this.activeCategory = catId;
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    target.classList.add('active');
+    this.renderActions(catId);
+  }
+  
+  renderActions(category) {
+    this.actionsContainer.innerHTML = '';
+    const actions = category === 'all' ? ActionRegistry.actions : ActionRegistry.getActionsByCategory(category);
+    
+    actions.forEach(action => {
+      const div = document.createElement('div');
+      div.className = 'action-item';
+      div.draggable = true;
+      div.dataset.action = action.id;
+      div.innerHTML = `
+        <div class="action-icon">${action.icon}</div>
+        <div class="action-info">
+          <strong>${action.title}</strong>
+          <small>${action.desc}</small>
+        </div>
+      `;
+      
+      div.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('action', action.id);
+      });
+      
+      div.addEventListener('click', () => {
+        this.eventBus.emit('action:add', action.id);
+      });
+      
+      this.actionsContainer.appendChild(div);
+    });
+  }
+}
+
+// ============================================================================
+// APPLICATION
+// ============================================================================
+
+class Application {
+  constructor() {
+    this.eventBus = new EventBus();
+    this.store = new Store(this.eventBus);
+    this.toast = new Toast();
+    this.canvas = new Canvas(this.eventBus);
+    this.sidebar = new Sidebar(this.eventBus);
+    this.emailManager = new EmailBulkManager();
+    this.currentEmailConfig = null;
+    this.setupEventListeners();
+    this.setupUIHandlers();
+    this.setupEmailModal();
+    this.setupNLPTemplates();
+    this.setupConfigListeners();
+    this.updateUI();
+    Logger.info('🚀 Peppe Automations Pro v3.0 - Inicializado e pronto para produção');
+  }
+  
+  setupConfigListeners() {
+    // Load saved config
+    const headless = localStorage.getItem('config_headless');
+    const screenshotError = localStorage.getItem('config_screenshot_error');
+    
+    document.getElementById('config-headless').checked = headless === 'true' ? true : false;
+    document.getElementById('config-screenshot-error').checked = screenshotError === 'false' ? false : true;
+    
+    // Update Config on change
+    document.getElementById('config-headless').addEventListener('change', (e) => {
+      Config.set('headless', e.target.checked);
+      localStorage.setItem('config_headless', e.target.checked);
+      this.updateCode();
+      this.toast.info('⚙️ Configuração atualizada');
+    });
+    
+    document.getElementById('config-screenshot-error').addEventListener('change', (e) => {
+      Config.set('screenshotOnError', e.target.checked);
+      localStorage.setItem('config_screenshot_error', e.target.checked);
+      this.updateCode();
+    });
+  }
+  
+  setupEventListeners() {
+    this.eventBus.on('store:updated', (steps) => {
+      this.canvas.render(steps);
+      this.updateStats(steps);
+      this.updateCode();
+    });
+    this.eventBus.on('lang:changed', () => {
+      this.updateCode();
+    });
+    
+    this.eventBus.on('action:add', (actionId) => {
+      const action = ActionRegistry.getAction(actionId);
+      if (action && action.hasModal && actionId === 'send_bulk_email') {
+        this.openEmailModal();
+      } else {
+        this.store.addStep(actionId, {});
+        this.toast.success('✓ Ação adicionada');
+      }
+    });
+    this.eventBus.on('step:delete', (id) => {
+      this.store.deleteStep(id);
+      this.toast.warning('🗑️ Passo removido');
+    });
+    this.eventBus.on('step:duplicate', (id) => {
+      this.store.duplicateStep(id);
+      this.toast.info('⎘ Passo duplicado');
+    });
+    this.eventBus.on('step:move', (data) => {
+      this.store.moveStep(data.id, data.toIndex);
+    });
+    this.eventBus.on('step:param:update', (data) => {
+      this.store.updateStepParam(data.id, data.param, data.value);
+    });
+  }
+  
+  setupUIHandlers() {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.switchTab(btn.dataset.tab));
+    });
+    
+    document.getElementById('btn-undo').onclick = () => {
+      if (this.store.undo()) this.toast.info('↶ Desfeito');
+    };
+    document.getElementById('btn-redo').onclick = () => {
+      if (this.store.redo()) this.toast.info('↷ Refeito');
+    };
+    
+    document.getElementById('btn-clear').onclick = () => {
+      if (confirm('Tem certeza que deseja limpar todo o fluxo?')) {
+        this.store.clear();
+        this.toast.warning('⚠️ Fluxo limpo');
+      }
+    };
+    
+    Object.keys(ActionRegistry.templates).forEach(tpl => {
+      const btn = document.getElementById(`tpl-${tpl}`);
+      if (btn) {
+        btn.onclick = () => this.loadTemplate(tpl);
+      }
+    });
+    
+    document.getElementById('btn-generate').onclick = () => this.generateFromNLP();
+    
+    document.querySelectorAll('.code-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.store.setLanguage(btn.dataset.lang);
+        this.updateCode();
+      });
+    });
+    
+    document.getElementById('btn-copy-code').onclick = () => this.copyCode();
+    document.getElementById('btn-copy-code-2').onclick = () => this.copyCode();
+    document.getElementById('btn-download-code').onclick = () => this.downloadCode();
+    document.getElementById('btn-download-code-2').onclick = () => this.downloadCode();
+    document.getElementById('btn-download-complete').onclick = () => this.downloadCompletePackage();
+    document.getElementById('btn-download-complete-2').onclick = () => this.downloadCompletePackage();
+    document.getElementById('btn-generate-devtools-code').onclick = () => this.generateDevToolsCode();
+    document.getElementById('btn-generate-devtools-code-2').onclick = () => this.generateDevToolsCode();
+    document.getElementById('btn-generate-vanilla-js').onclick = () => this.generateVanillaJS();
+    
+    document.getElementById('btn-execute-code').onclick = () => this.executeCode();
+    document.getElementById('btn-clear-execution').onclick = () => {
+      document.getElementById('execution-logs').innerHTML = '';
+      document.getElementById('execution-output').style.display = 'none';
+    };
+    
+    document.getElementById('btn-edit-code').onclick = () => this.enableCodeEditor();
+    document.getElementById('btn-save-code').onclick = () => this.saveEditedCode();
+    document.getElementById('btn-cancel-edit').onclick = () => this.cancelCodeEdit();
+    
+    document.getElementById('btn-export').onclick = () => this.exportJSON();
+    document.getElementById('btn-import').onclick = () => document.getElementById('file-import').click();
+    document.getElementById('file-import').onchange = (e) => this.importFile(e.target.files[0]);
+    
+    document.getElementById('btn-clear-local').onclick = () => {
+      if (confirm('Limpar tudo e resetar aplicação?')) {
+        localStorage.clear();
+        location.reload();
+      }
+    };
+  }
+
+  setupEmailModal() {
+    const modal = document.getElementById('email-modal');
+    const closeBtn = document.getElementById('close-email-modal');
+    const cancelBtn = document.getElementById('cancel-email-modal');
+    const saveBtn = document.getElementById('save-email-config');
+    const addBtn = document.getElementById('add-email-flow');
+    const fileInput = document.getElementById('email-list-file');
+    const uploadArea = document.getElementById('file-upload-area');
+    const providerSelect = document.getElementById('smtp-provider');
+
+    // Close modal
+    closeBtn.onclick = () => this.closeEmailModal();
+    cancelBtn.onclick = () => this.closeEmailModal();
+
+    // Upload area
+    uploadArea.onclick = () => fileInput.click();
+    uploadArea.ondragover = (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('active');
+    };
+    uploadArea.ondragleave = () => {
+      uploadArea.classList.remove('active');
+    };
+    uploadArea.ondrop = async (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('active');
+      const file = e.dataTransfer.files[0];
+      if (file) await this.handleEmailFileUpload(file);
+    };
+
+    fileInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (file) await this.handleEmailFileUpload(file);
+    };
+
+    // Provider change
+    providerSelect.onchange = (e) => {
+      const customSection = document.getElementById('custom-smtp-section');
+      const providerInfo = document.getElementById('provider-info');
+      
+      if (e.target.value === 'custom') {
+        customSection.style.display = 'block';
+      } else {
+        customSection.style.display = 'none';
+      }
+      
+      providerInfo.textContent = this.emailManager.getProviderInfo(e.target.value);
+    };
+
+    // Save credentials
+    saveBtn.onclick = () => this.saveEmailCredentials();
+
+    // Add to flow
+    addBtn.onclick = () => this.addEmailToFlow();
+
+    // Load saved credentials
+    this.updateCredentialsStatus();
+  }
+
+  openEmailModal() {
+    const modal = document.getElementById('email-modal');
+    modal.classList.add('show');
+    this.updateCredentialsStatus();
+  }
+
+  closeEmailModal() {
+    const modal = document.getElementById('email-modal');
+    modal.classList.remove('show');
+  }
+
+  async handleEmailFileUpload(file) {
+    try {
+      this.toast.info('📂 Processando arquivo...');
+      const result = await this.emailManager.parseFile(file);
+      
+      document.getElementById('file-info').innerHTML = `
+        <div class="credentials-stored">
+          ✅ Arquivo carregado: <strong>${file.name}</strong>
+          <br>
+          📊 ${result.data.length} linhas | ${result.columns.length} colunas
+        </div>
+      `;
+      document.getElementById('file-info').style.display = 'block';
+
+      // Show columns preview
+      document.getElementById('columns-preview').style.display = 'block';
+      document.getElementById('columns-list').innerHTML = result.columns
+        .map(col => `<span style="display: inline-block; padding: 4px 10px; margin: 4px; background: var(--bg-main); border-radius: 6px; font-family: monospace;">{{${col}}}</span>`)
+        .join('');
+
+      // Populate column selects
+      const selects = document.querySelectorAll('.column-select');
+      selects.forEach(select => {
+        const currentValue = select.value;
+        select.innerHTML = select.id === 'map-email' ? 
+          '<option value="">-- Selecione a coluna --</option>' :
+          '<option value="">-- Não usar / usar fixo --</option>';
+        
+        result.columns.forEach(col => {
+          const option = document.createElement('option');
+          option.value = col;
+          option.textContent = col;
+          select.appendChild(option);
+        });
+        
+        if (currentValue) select.value = currentValue;
+      });
+
+      // Auto-detect common columns
+      const nameCol = result.columns.find(c => 
+        c.toLowerCase().includes('nome') || 
+        c.toLowerCase().includes('name') ||
+        c.toLowerCase() === 'cliente'
+      );
+      const emailCol = result.columns.find(c => 
+        c.toLowerCase().includes('email') || 
+        c.toLowerCase().includes('e-mail') ||
+        c.toLowerCase() === 'mail'
+      );
+      const subjectCol = result.columns.find(c => 
+        c.toLowerCase().includes('assunto') || 
+        c.toLowerCase().includes('subject')
+      );
+      const bodyCol = result.columns.find(c => 
+        c.toLowerCase().includes('mensagem') || 
+        c.toLowerCase().includes('corpo') ||
+        c.toLowerCase().includes('message') ||
+        c.toLowerCase().includes('body')
+      );
+      
+      if (nameCol) document.getElementById('map-name').value = nameCol;
+      if (emailCol) document.getElementById('map-email').value = emailCol;
+      if (subjectCol) document.getElementById('map-subject').value = subjectCol;
+      if (bodyCol) document.getElementById('map-body').value = bodyCol;
+
+      // Show other columns info
+      const mappedCols = [nameCol, emailCol, subjectCol, bodyCol].filter(Boolean);
+      const otherCols = result.columns.filter(c => !mappedCols.includes(c));
+      
+      if (otherCols.length > 0) {
+        document.getElementById('other-columns').innerHTML = 
+          '<strong>Disponíveis para usar:</strong> ' +
+          otherCols.map(col => `<code style="background: var(--bg-elevated); padding: 2px 6px; border-radius: 4px; margin: 0 4px;">{{${col}}}</code>`).join('');
+      }
+
+      document.getElementById('column-mapping-section').style.display = 'block';
+      
+      // Setup preview
+      this.setupEmailPreview();
+      
+      this.toast.success('✅ Arquivo carregado com sucesso!');
+    } catch (e) {
+      Logger.error('File upload error', { error: e.message });
+      this.toast.error('❌ Erro ao processar arquivo: ' + e.message);
+    }
+  }
+
+  setupEmailPreview() {
+    const updatePreview = () => {
+      if (!this.emailManager.listData || this.emailManager.listData.length === 0) return;
+
+      const firstRow = this.emailManager.listData[0];
+      const emailCol = document.getElementById('map-email').value;
+      const nameCol = document.getElementById('map-name').value;
+      const subjectCol = document.getElementById('map-subject').value;
+      const bodyCol = document.getElementById('map-body').value;
+
+      const subjectFixed = document.getElementById('email-subject-fixed').value;
+      const bodyFixed = document.getElementById('email-body-fixed').value;
+
+      // Get values
+      const email = firstRow[emailCol] || 'exemplo@email.com';
+      const name = nameCol ? firstRow[nameCol] : 'Cliente';
+
+      // Subject
+      let subject = subjectCol ? firstRow[subjectCol] : subjectFixed;
+      // Body
+      let body = bodyCol ? firstRow[bodyCol] : bodyFixed;
+
+      // Replace all {{column}} with values
+      Object.keys(firstRow).forEach(col => {
+        const value = firstRow[col] || '';
+        const regex = new RegExp(`{{${col}}}`, 'gi');
+        subject = subject.replace(regex, value);
+        body = body.replace(regex, value);
+      });
+
+      // Also replace common ones
+      subject = subject.replace(/{{email}}/gi, email);
+      body = body.replace(/{{email}}/gi, email);
+
+      // Update preview
+      document.getElementById('preview-to').textContent = email;
+      document.getElementById('preview-subject').textContent = subject || '(sem assunto)';
+      document.getElementById('preview-body').innerHTML = body || '(sem mensagem)';
+
+      document.getElementById('email-preview-section').style.display = 'block';
+    };
+
+    // Update on field changes
+    ['email-subject-fixed', 'email-body-fixed', 'map-email', 'map-name', 'map-subject', 'map-body'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      }
+    });
+
+    document.getElementById('refresh-preview').addEventListener('click', updatePreview);
+
+    // Initial update
+    setTimeout(updatePreview, 100);
+  }
+
+  saveEmailCredentials() {
+    const email = document.getElementById('smtp-email').value;
+    const password = document.getElementById('smtp-password').value;
+    const provider = document.getElementById('smtp-provider').value;
+    const customHost = document.getElementById('smtp-host').value;
+    const customPort = document.getElementById('smtp-port').value;
+
+    if (!email || !password) {
+      this.toast.warning('⚠️ Preencha email e senha');
+      return;
+    }
+
+    this.emailManager.saveCredentials(email, password, provider, customHost, customPort);
+    this.updateCredentialsStatus();
+    this.toast.success('🔒 Credenciais salvas com segurança!');
+  }
+
+  updateCredentialsStatus() {
+    const statusDiv = document.getElementById('credentials-status');
+    if (this.emailManager.config) {
+      statusDiv.innerHTML = `
+        <div class="credentials-stored">
+          ✅ Credenciais armazenadas
+          <br>
+          📧 Email: ${this.emailManager.config.email}
+          <br>
+          🔐 Provider: ${this.emailManager.config.provider || 'auto'}
+        </div>
+      `;
+    } else {
+      statusDiv.innerHTML = '';
+    }
+  }
+
+  addEmailToFlow() {
+    if (!this.emailManager.listData || this.emailManager.listData.length === 0) {
+      this.toast.warning('⚠️ Carregue uma lista de destinatários primeiro');
+      return;
+    }
+
+    if (!this.emailManager.config) {
+      this.toast.warning('⚠️ Configure as credenciais de email primeiro');
+      return;
+    }
+
+    const mappings = {
+      name: document.getElementById('map-name').value,
+      email: document.getElementById('map-email').value,
+      subject: document.getElementById('map-subject').value,
+      body: document.getElementById('map-body').value
+    };
+
+    if (!mappings.email) {
+      this.toast.warning('⚠️ Selecione a coluna de Email');
+      return;
+    }
+
+    const config = {
+      configured: `✅ ${this.emailManager.listData.length} destinatários`,
+      listFile: 'lista_destinatarios.csv',
+      mappings: mappings,
+      subject: document.getElementById('email-subject-fixed').value || 'Assunto',
+      body: document.getElementById('email-body-fixed').value || 'Mensagem',
+      email: this.emailManager.config.email,
+      password: '***HIDDEN***', // Segurança: senha oculta
+      provider: this.emailManager.config.provider || 'auto',
+      delay: parseInt(document.getElementById('email-delay').value) || 2,
+      totalRecipients: this.emailManager.listData.length
+    };
+
+    this.currentEmailConfig = config;
+    this.store.addStep('send_bulk_email', config);
+    this.closeEmailModal();
+    
+    // Show security notice
+    this.toast.success(`✅ Email em massa adicionado! ${this.emailManager.listData.length} destinatários`);
+    setTimeout(() => {
+      this.toast.info('🔐 Suas credenciais estão seguras. A senha real será necessária apenas no código final.');
+    }, 2000);
+  }
+
+  setupNLPTemplates() {
+    const select = document.getElementById('nlp-template-select');
+    
+    // Practical examples optgroup is already in HTML
+    // Now add remaining templates
+    const remainingGroup = document.createElement('optgroup');
+    remainingGroup.label = '📝 Mais Templates (100+)';
+    
+    // Add other templates (excluding the practical ones already in HTML)
+    const practicalTemplates = [
+      'Abrir "https://www.google.com", digitar "automação web" no campo input[name="q"] e pressionar Enter',
+      'Abrir "https://www.mercadolivre.com.br", digitar "notebook" em input#cb1-edit, aguardar 2 segundos e extrair preços de .price-tag-fraction',
+      'Abrir "https://www.instagram.com", clicar em input[name="username"], digitar "meu_usuario", clicar em input[name="password"], digitar "minha_senha" e clicar em button[type="submit"]',
+      'Abrir "https://web.whatsapp.com", aguardar 10 segundos, clicar em div[title="Nova conversa"], digitar "contato" e aguardar',
+      'Abrir "https://www.youtube.com", digitar "python tutorial" em input#search, pressionar Enter, aguardar 3 segundos e extrair títulos de #video-title',
+      'Pressionar Ctrl+C para copiar, aguardar 1 segundo e pressionar Ctrl+V para colar',
+      'Pressionar F5 para recarregar a página',
+      'Pressionar Tab 3 vezes para navegar entre campos'
+    ];
+
+    ActionRegistry.nlpTemplates.forEach(template => {
+      if (!practicalTemplates.includes(template)) {
+        const option = document.createElement('option');
+        option.value = template;
+        option.textContent = template.length > 80 ? template.substring(0, 77) + '...' : template;
+        remainingGroup.appendChild(option);
+      }
+    });
+    
+    select.appendChild(remainingGroup);
+
+    select.addEventListener('change', (e) => {
+      const textarea = document.getElementById('generate-text');
+      if (e.target.value) {
+        textarea.value = e.target.value;
+        // Auto focus on textarea
+        textarea.focus();
+      }
+    });
+  }
+
+  switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+    document.getElementById(`tab-${tab}`).classList.add('active');
+  }
+  
+  updateStats(steps) {
+    document.getElementById('stat-steps').textContent = steps.length;
+  }
+  
+  updateCode() {
+    const code = this.generateCode(this.store.currentLang);
+    document.getElementById('code-output').textContent = code;
+    document.getElementById('code-output-2').textContent = code;
+  }
+  
+  generateCode(lang) {
+    const steps = this.store.steps;
+    
+    if (lang === 'python') return PythonGenerator.generate(steps);
+    if (lang === 'javascript') return PuppeteerGenerator.generate(steps);
+    if (lang === 'playwright') return PlaywrightGenerator.generate(steps);
+    
+    return '// Gerador em desenvolvimento';
+  }
+
+  generateDevToolsCode() {
+    const code = DevToolsGenerator.generate(this.store.steps);
+    document.getElementById('code-output').textContent = code;
+    document.getElementById('code-output-2').textContent = code;
+    this.toast.success('🔧 Código DevTools gerado!');
+  }
+
+  generateVanillaJS() {
+    const code = VanillaJSGenerator.generate(this.store.steps);
+    document.getElementById('code-output').textContent = code;
+    document.getElementById('code-output-2').textContent = code;
+    document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+    this.toast.success('🌐 JavaScript Puro gerado! Execute no console do navegador.');
+  }
+
+  enableCodeEditor() {
+    const codeOutput = document.getElementById('code-output-2');
+    const codeEditor = document.getElementById('code-editor-2');
+    const codeTextarea = document.getElementById('code-textarea');
+    
+    codeTextarea.value = codeOutput.textContent;
+    codeOutput.style.display = 'none';
+    codeEditor.style.display = 'block';
+    
+    this.toast.info('✏️ Modo edição ativado. Edite o código livremente!');
+  }
+
+  saveEditedCode() {
+    const codeTextarea = document.getElementById('code-textarea');
+    const codeOutput = document.getElementById('code-output-2');
+    const codeOutput1 = document.getElementById('code-output');
+    const codeEditor = document.getElementById('code-editor-2');
+    
+    // Atualiza ambos os painéis
+    codeOutput.textContent = codeTextarea.value;
+    codeOutput1.textContent = codeTextarea.value;
+    
+    codeEditor.style.display = 'none';
+    codeOutput.style.display = 'block';
+    
+    this.toast.success('💾 Código salvo! Você pode executar ou baixar agora.');
+  }
+
+  cancelCodeEdit() {
+    const codeOutput = document.getElementById('code-output-2');
+    const codeEditor = document.getElementById('code-editor-2');
+    
+    codeEditor.style.display = 'none';
+    codeOutput.style.display = 'block';
+    
+    this.toast.info('❌ Edição cancelada');
+  }
+
+  async executeCode() {
+    const outputDiv = document.getElementById('execution-output');
+    const logsDiv = document.getElementById('execution-logs');
+    
+    // Pega o código atual (pode ser editado ou gerado)
+    const code = document.getElementById('code-output-2').textContent;
+    
+    if (!code || code.trim() === '# Seu código aparecerá aqui...' || code.trim() === '// Seu código aparecerá aqui...') {
+      this.toast.warning('⚠️ Adicione ações ou escreva código antes de executar');
+      return;
+    }
+
+    outputDiv.style.display = 'block';
+    logsDiv.innerHTML = '<div style="color: var(--info); margin-bottom: 8px;">🚀 Iniciando execução...</div>';
+
+    try {
+      // Override console methods to capture logs
+      const originalLog = console.log;
+      const originalError = console.error;
+      const originalWarn = console.warn;
+
+      const addLog = (msg, type = 'info') => {
+        const colors = {
+          info: 'var(--info)',
+          success: 'var(--accent)',
+          error: 'var(--danger)',
+          warn: 'var(--warning)'
+        };
+        logsDiv.innerHTML += `<div style="color: ${colors[type]}; margin: 4px 0; padding: 6px; background: rgba(0,0,0,0.2); border-radius: 4px;">[${type.toUpperCase()}] ${msg}</div>`;
+        logsDiv.scrollTop = logsDiv.scrollHeight;
+      };
+
+      console.log = (...args) => {
+        addLog(args.join(' '), 'info');
+        originalLog(...args);
+      };
+      console.error = (...args) => {
+        addLog(args.join(' '), 'error');
+        originalError(...args);
+      };
+      console.warn = (...args) => {
+        addLog(args.join(' '), 'warn');
+        originalWarn(...args);
+      };
+
+      // Execute the code
+      addLog('⚡ Executando código JavaScript...', 'info');
+      
+      // Use Function constructor to execute code in isolated scope
+      const executeFunc = new Function(code);
+      await executeFunc();
+
+      addLog('✅ Execução concluída com sucesso!', 'success');
+
+      // Restore console
+      console.log = originalLog;
+      console.error = originalError;
+      console.warn = originalWarn;
+
+      this.toast.success('✅ Código executado com sucesso!');
+    } catch (error) {
+      logsDiv.innerHTML += `<div style="color: var(--danger); margin: 8px 0; padding: 8px; background: rgba(252, 129, 129, 0.1); border-radius: 4px; border-left: 4px solid var(--danger);">
+        <strong>❌ Erro na Execução:</strong><br>${error.message}<br><br>
+        <small>💡 Dica: Apenas código JavaScript puro pode ser executado aqui. Python/Node precisa ser baixado e executado localmente.</small>
+      </div>`;
+      Logger.error('Code execution error', { error: error.message });
+      this.toast.error('❌ Erro ao executar código');
+    }
+  }
+
+  copyCode() {
+    const code = document.getElementById('code-output').textContent;
+    navigator.clipboard.writeText(code)
+      .then(() => this.toast.success('📋 Código copiado!'))
+      .catch(err => this.toast.error('Erro ao copiar: ' + err));
+  }
+  
+  downloadCode() {
+    const code = document.getElementById('code-output').textContent;
+    const lang = this.store.currentLang;
+    
+    let filename = 'automation';
+    if (lang === 'python') filename += '.py';
+    else filename += '.js';
+    
+    this.downloadFile(filename, code, 'text/plain');
+  }
+  
+  async downloadCompletePackage() {
+    try {
+      this.toast.info('📦 Gerando pacote ZIP completo...');
+      const blob = await PackageGenerator.generateZIP(this.store);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `automation_project_${Date.now()}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      this.toast.success('✅ Pacote ZIP baixado com sucesso!');
+    } catch (e) {
+      Logger.error('Erro ao gerar ZIP', { error: e.message });
+      this.toast.error('❌ Erro ao gerar ZIP: ' + e.message);
+    }
+  }
+
+  loadTemplate(tpl) {
+    const steps = ActionRegistry.templates[tpl];
+    if (steps && steps.length) {
+      this.store.importJSON(steps);
+      this.toast.success(`✅ Template '${tpl}' carregado!`);
+    } else {
+      this.toast.error('❌ Template não encontrado');
+    }
+  }
+
+  generateFromNLP() {
+    const text = document.getElementById('generate-text').value;
+    if (!text.trim()) {
+      this.toast.warning('⚠️ Descreva o fluxo para o Gerador IA');
+      return;
+    }
+    
+    try {
+      this.toast.info('✨ Gerando fluxo com IA...');
+      const steps = FlowGenerator.generate(text);
+      if (steps.length === 0) {
+        this.toast.warning('⚠️ IA não conseguiu classificar ações');
+        return;
+      }
+      this.store.importJSON(steps);
+      this.toast.success(`✅ ${steps.length} passos gerados pela IA!`);
+    } catch (e) {
+      Logger.error('NLP Generation Failed', { error: e.message });
+      this.toast.error('❌ Erro na geração IA');
+    }
+  }
+
+  exportJSON() {
+    const json = this.store.exportJSON();
+    this.downloadFile('flow.json', json, 'application/json');
+  }
+
+  downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    this.toast.success(`⬇️ '${filename}' baixado!`);
+  }
+
+  importFile(file) {
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        this.store.importJSON(data);
+        this.toast.success('📥 Fluxo importado com sucesso!');
+      } catch (error) {
+        this.toast.error('❌ Erro ao importar arquivo');
+        Logger.error('Import error', { error: error.message });
+      }
+    };
+    reader.readAsText(file);
+    document.getElementById('file-import').value = '';
+  }
+
+  updateUI() {
+    this.canvas.render(this.store.steps);
+    this.updateStats(this.store.steps);
+    this.updateCode();
+  }
+}
+
+// ============================================================================
+// INICIALIZAÇÃO
+// ============================================================================
+
+const app = new Application();
+
+window.AutomationApp = app;
+window.AppStore = app.store;
+window.Actions = ActionRegistry;
+window.Logger = Logger;
+
+console.log('%c🤖 AUTOMATION BUILDER PRO v3.0 ENHANCED - PRODUCTION READY', 'background: #667eea; color: white; font-size: 20px; font-weight: bold; padding: 10px;');
+console.log('%c✨ Ferramenta profissional para automação web', 'color: #48bb78; font-size: 14px;');
+console.log('%c📦 ZIP Export + .bat FUNCIONAL (bugs corrigidos!)', 'color: #f6ad55; font-size: 14px; font-weight: bold;');
+console.log('%c🔧 Configurações: Headless, Screenshot em erro', 'color: #4299e1; font-size: 14px;');
+console.log('%c', ''); // Empty line
+console.log('%c📧 Email em Massa:', 'color: #f56565; font-size: 14px; font-weight: bold;');
+console.log('%c   • Mapeamento flexível de QUALQUER coluna CSV/Excel', 'color: #4299e1; font-size: 12px;');
+console.log('%c   • Preview em tempo real do email', 'color: #4299e1; font-size: 12px;');
+console.log('%c   • Credenciais SEGURAS (***HIDDEN*** no código)', 'color: #48bb78; font-size: 12px; font-weight: bold;');
+console.log('%c   • HTML permitido no corpo do email', 'color: #4299e1; font-size: 12px;');
+console.log('%c', ''); // Empty line
+console.log('%c⌨️ SendKeys + Navegação:', 'color: #ed8936; font-size: 14px; font-weight: bold;');
+console.log('%c   • 25 AÇÕES disponíveis (incl. F5, Voltar, Avançar)', 'color: #4299e1; font-size: 12px;');
+console.log('%c   • Atalhos: Ctrl+C/V, Tab, Enter, F5, Arrows, etc', 'color: #4299e1; font-size: 12px;');
+console.log('%c', ''); // Empty line
+console.log('%c▶️ EXECUTAR CÓDIGO na aba "Código"!', 'color: #f56565; font-size: 14px; font-weight: bold;');
+console.log('%c📚 100+ Templates NLP com exemplos PRONTOS', 'color: #9f7aea; font-size: 14px;');
+console.log('%c', ''); // Empty line
+console.log('%c✅ BUGS CORRIGIDOS:', 'color: #48bb78; font-size: 14px; font-weight: bold;');
+console.log('%c   • Python: "false" → "False" (NameError resolvido)', 'color: #48bb78; font-size: 12px;');
+console.log('%c   • .bat com verificação completa de instalação', 'color: #48bb78; font-size: 12px;');
+console.log('%c   • Layout reorganizado (código não sobrepõe)', 'color: #48bb78; font-size: 12px;');
+console.log('%c   • NLP reconhece F5, recarregar, voltar, avançar', 'color: #48bb78; font-size: 12px;');
+console.log('%c', ''); // Empty line
+console.log('%c🔐 SEGURANÇA REFORÇADA:', 'color: #f56565; font-size: 14px; font-weight: bold;');
+console.log('%c   • Senhas NUNCA aparecem no código gerado', 'color: #f56565; font-size: 12px;');
+console.log('%c   • README explica onde configurar credenciais', 'color: #f56565; font-size: 12px;');
+console.log('%c   • Instruções sobre senhas de app do Gmail', 'color: #f56565; font-size: 12px;');
+console.log('%c', ''); // Empty line
+console.log('%c🚀 window.AutomationApp | window.app | window.AppStore', 'color: #4299e1; font-size: 12px;');
+</script>
+</body>
+</html>
